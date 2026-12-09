@@ -61,7 +61,7 @@ header{position:sticky;top:0;z-index:50;background:rgba(24,24,27,.96);backdrop-f
 .mobile.open{display:block}
 .mobile a{display:flex;align-items:center;min-height:48px;color:#E7E5E4;text-decoration:none;font-weight:500;border-bottom:1px solid rgba(255,255,255,.07)}
 @media(min-width:900px){.menu{display:flex}.burger,.mobile{display:none!important}}
-@media(max-width:380px){.nav-r .btn{padding:8px 12px;font-size:12px}}
+@media(max-width:899px){.nav-r .btn{display:none}}
 
 /* hero */
 .hero{background:var(--char);color:#E7E5E4;padding:48px 0 64px}
@@ -107,7 +107,12 @@ header{position:sticky;top:0;z-index:50;background:rgba(24,24,27,.96);backdrop-f
 
 /* catalog */
 .prod .badge-p{font:700 11px 'Plus Jakarta Sans';letter-spacing:.06em;color:var(--amber-h);text-transform:uppercase;margin-bottom:10px}
-.prod .btn{margin-top:22px;width:100%}
+.prod-price{margin-top:auto;padding-top:20px;border-top:1px dashed #E7E5E4;display:flex;flex-direction:column;gap:2px}
+.prod-price .pp-label{font-size:13px;color:var(--muted)}
+.prod-price .pp-old{font-size:14px;color:#78716C;text-decoration:line-through}
+.prod-price .pp-new{font:800 24px/1.2 'Plus Jakarta Sans',sans-serif;color:#18181B}
+.prod .btn{margin-top:14px;width:100%}
+.prod>p:not(.help){margin-bottom:20px}
 .prod .help{margin-top:12px;font-size:13px;text-align:center;color:var(--muted)}
 .prod .help a{color:var(--wa-h);font-weight:600}
 .prod .tagline{margin-top:14px;font-size:13px;font-weight:600;color:var(--char)}
@@ -136,7 +141,7 @@ details p{padding:0 20px 20px;color:var(--muted);font-size:15px}
 .closing{background:var(--char);text-align:center;padding:72px 0}
 .closing h2{color:#fff;font-size:clamp(1.6rem,5vw,2.5rem);max-width:800px;margin:0 auto 16px}
 .closing p{color:#D6D3D1;max-width:620px;margin:0 auto 30px}
-footer{background:#0C0A09;color:#A8A29E;text-align:center;padding:28px 20px 96px;font-size:13px}
+footer{background:#0C0A09;color:#A8A29E;text-align:center;padding:32px 20px 115px;font-size:13px}
 footer b{color:#fff}
 
 /* floating wa */
@@ -289,6 +294,12 @@ footer b{color:#fff}
         <span class="badge-p">PDF + Video</span>
         <h3>Paket Master Bakso Komersial &amp; Kuah Kaldu</h3>
         <p>Formula bakso kenyal garing berserat, racikan kuah kaldu gurih tahan lama, dan tabel perhitungan HPP per porsi.</p>
+        <!-- GANTI NOMINAL HARGA DI SINI -->
+        <div class="prod-price">
+          <span class="pp-label">Investasi Modul (Akses Selamanya):</span>
+          <span class="pp-old">Rp 300.000</span>
+          <span class="pp-new">Rp 150.000</span>
+        </div>
         <!-- GANTI LINK MAYAR.ID / LYNK.ID DI SINI (ganti href="#checkout-segera" dengan URL pembayaran produk ini) -->
         <a class="btn btn-amber" href="#checkout-segera" data-product-name="Paket Master Bakso Komersial & Kuah Kaldu">Beli Otomatis (QRIS / Transfer)</a>
         <p class="help"><a data-wa="Halo Admin Kang Encep, saya butuh bantuan / masih ragu soal produk: Paket Master Bakso Komersial & Kuah Kaldu. Bagaimana cara bayarnya?" href="https://wa.me/62895600000054" target="_blank" rel="noopener">Masih ragu atau butuh bantuan cara bayar? Tanya Admin di WA</a></p>
@@ -297,6 +308,12 @@ footer b{color:#fff}
         <span class="badge-p">PDF + Video</span>
         <h3>Paket Usaha Mie Ayam, Pangsit &amp; Batagor Bandung</h3>
         <p>Racikan minyak ayam, bumbu dasar mie, adonan batagor ikan/ayam, serta bumbu kacang legit skala jualan.</p>
+        <!-- GANTI NOMINAL HARGA DI SINI -->
+        <div class="prod-price">
+          <span class="pp-label">Investasi Modul (Akses Selamanya):</span>
+          <span class="pp-old">Rp 300.000</span>
+          <span class="pp-new">Rp 150.000</span>
+        </div>
         <!-- GANTI LINK MAYAR.ID / LYNK.ID DI SINI (ganti href="#checkout-segera" dengan URL pembayaran produk ini) -->
         <a class="btn btn-amber" href="#checkout-segera" data-product-name="Paket Usaha Mie Ayam, Pangsit & Batagor Bandung">Beli Otomatis (QRIS / Transfer)</a>
         <p class="help"><a data-wa="Halo Admin Kang Encep, saya butuh bantuan / masih ragu soal produk: Paket Usaha Mie Ayam, Pangsit & Batagor Bandung. Bagaimana cara bayarnya?" href="https://wa.me/62895600000054" target="_blank" rel="noopener">Masih ragu atau butuh bantuan cara bayar? Tanya Admin di WA</a></p>
@@ -305,6 +322,12 @@ footer b{color:#fff}
         <span class="badge-p">PDF + Template</span>
         <h3>Panduan Praktis Hitung HPP &amp; Kontrol Modal Kuliner</h3>
         <p>Template dan rumus langkah demi langkah menghitung modal bahan baku, penyusutan, gas/operasional, hingga penentuan harga jual agar profit tidak bocor.</p>
+        <!-- GANTI NOMINAL HARGA DI SINI -->
+        <div class="prod-price">
+          <span class="pp-label">Investasi Modul (Akses Selamanya):</span>
+          <span class="pp-old">Rp 300.000</span>
+          <span class="pp-new">Rp 150.000</span>
+        </div>
         <!-- GANTI LINK MAYAR.ID / LYNK.ID DI SINI (ganti href="#checkout-segera" dengan URL pembayaran produk ini) -->
         <a class="btn btn-amber" href="#checkout-segera" data-product-name="Panduan Praktis Hitung HPP & Kontrol Modal Kuliner">Beli Otomatis (QRIS / Transfer)</a>
         <p class="help"><a data-wa="Halo Admin Kang Encep, saya butuh bantuan / masih ragu soal produk: Panduan Praktis Hitung HPP & Kontrol Modal Kuliner. Bagaimana cara bayarnya?" href="https://wa.me/62895600000054" target="_blank" rel="noopener">Masih ragu atau butuh bantuan cara bayar? Tanya Admin di WA</a></p>
@@ -403,7 +426,7 @@ footer b{color:#fff}
 
   // Modal checkout (aktif selama href masih #checkout-segera)
   var modal=document.getElementById("modal");
-  function close(){modal.classList.remove("open")}
+  function close(){modal.classList.remove("open");document.body.style.overflow=""}
   document.querySelectorAll("[data-product-name]").forEach(function(a){
     a.addEventListener("click",function(e){
       if(a.getAttribute("href")!=="#checkout-segera")return; // link pembayaran sudah diganti → lanjut normal
@@ -411,7 +434,7 @@ footer b{color:#fff}
       var n=a.getAttribute("data-product-name");
       document.getElementById("m-prod").textContent=n;
       document.getElementById("m-wa").href=wa("Halo Admin Kang Encep, saya ingin memesan produk: "+n+". Mohon info cara pembayarannya.");
-      modal.classList.add("open");
+      modal.classList.add("open");document.body.style.overflow="hidden";
     });
   });
   document.getElementById("m-close").addEventListener("click",close);
