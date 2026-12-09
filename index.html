@@ -110,6 +110,19 @@ header{position:sticky;top:0;z-index:50;background:rgba(24,24,27,.96);backdrop-f
 .prod-price{margin-top:auto;padding-top:20px;border-top:1px dashed #E7E5E4}
 .prod-price .pp-label{font-size:12px;color:#57534E;display:block;margin-bottom:4px}
 .prod-price .pp-old{font-size:14px;color:#78716C;text-decoration:line-through;margin-right:8px}
+.promo-note{background:#18181B;color:#E7E5E4;border-left:4px solid #D97706;border-radius:14px;padding:18px 22px;max-width:860px;margin:0 auto 28px}
+.promo-note strong{display:block;color:#FBBF24;font:800 12px 'Plus Jakarta Sans',sans-serif;letter-spacing:.06em;text-transform:uppercase;margin-bottom:4px}
+.promo-note p{font-size:14px;line-height:1.55;margin:0;color:#E7E5E4}
+.allin{max-width:980px;margin:0 auto 36px;background:linear-gradient(135deg,#18181B 0%,#292524 100%);color:#fff;border:2px solid #D97706;border-radius:20px;padding:28px;box-shadow:0 16px 36px rgba(0,0,0,.14);display:grid;gap:24px}
+.allin-badge{display:inline-block;background:#D97706;color:#fff;font:800 11px/1.4 'Plus Jakarta Sans',sans-serif;padding:6px 12px;border-radius:999px;letter-spacing:.05em;margin-bottom:12px}
+.allin h3{color:#fff;font-size:clamp(1.3rem,3vw,1.65rem);margin-bottom:10px}
+.allin-info p{color:#D6D3D1;font-size:15px;line-height:1.6}
+.allin-buy{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:20px;text-align:center}
+.ai-label{color:#A8A29E;font-size:12px;display:block;margin-bottom:4px}
+.ai-old{color:#A8A29E;font-size:15px;text-decoration:line-through;display:block}
+.ai-new{color:#FBBF24;font:800 30px/1.2 'Plus Jakarta Sans',sans-serif;margin:4px 0 16px;display:block}
+.ai-help{margin-top:10px;font-size:12.5px;color:#D6D3D1}
+@media(min-width:820px){.allin{grid-template-columns:1.35fr .85fr;align-items:center;gap:28px}}
 .filters{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-bottom:28px}
 .fbtn{border-radius:999px;padding:10px 18px;min-height:42px;font:700 13px 'Plus Jakarta Sans',sans-serif;border:1px solid #E7E5E4;background:#FFFFFF;color:#57534E;cursor:pointer}
 .fbtn.active{background:#18181B;color:#FBBF24;border-color:#18181B}
@@ -293,6 +306,28 @@ footer b{color:#fff}
       <h2>Katalog Modul Resep Komersial &amp; Panduan HPP (PDF + Video)</h2>
       <p>Dapatkan panduan tertulis takaran pasti, simulasi modal HPP, dan akses video praktik langsung dari Kang Encep.</p>
     </div>
+    <div class="promo-note">
+      <strong>PROGRAM SUBSIDI UMKM BATCH INI</strong>
+      <p>Akses seluruh modul resep komersial dan panduan HPP dengan tarif khusus pelaku usaha. Harga akan otomatis kembali ke tarif normal setelah kuota modul promo periode ini terpenuhi.</p>
+    </div>
+
+    <article class="allin">
+      <div class="allin-info">
+        <span class="allin-badge">PAKET LENGKAP TERLARIS • HEMAT RP 950.000</span>
+        <h3>Paket Master All-In: Semua 9 Resep Komersial + Panduan Hitung HPP</h3>
+        <p>Solusi tuntas untuk pengusaha resto, katering, maupun perintis kuliner multi-menu. Dapatkan akses selamanya ke seluruh 10 modul lengkap (Master Bakso, Kuah Kaldu, Mie Ayam &amp; Yamin, Pangsit &amp; Chili Oil, Batagor Bandung, Siomay, Tengkleng, Aneka Soto Nusantara, Chinese Food Halal, plus Panduan &amp; Template Hitung HPP) dalam satu paket hemat.</p>
+      </div>
+      <div class="allin-buy">
+        <!-- GANTI NOMINAL HARGA DI SINI -->
+        <span class="ai-label">Total Nilai Satuan Rp 1.449.000</span>
+        <span class="ai-old">Rp 1.449.000</span>
+        <span class="ai-new">Rp 499.000</span>
+        <!-- GANTI LINK MAYAR.ID / LYNK.ID DI SINI -->
+        <a class="btn btn-amber" style="width:100%" href="#checkout-segera" data-product-name="Paket Master All-In (10 Modul Resep Komersial + Panduan HPP)">Ambil Paket Lengkap (QRIS / Transfer)</a>
+        <p class="ai-help"><a style="color:#4ADE80;font-weight:600" data-wa="Halo Admin Kang Encep, saya ingin tanya / pesan Paket Master All-In (10 Modul Resep Komersial + Panduan HPP)." href="https://wa.me/62895600000054" target="_blank" rel="noopener">Tanya Admin soal Paket Lengkap via WA</a></p>
+      </div>
+    </article>
+
     <div class="filters" role="group" aria-label="Filter kategori modul">
       <button type="button" class="fbtn active" data-filter="all">Semua</button>
       <button type="button" class="fbtn" data-filter="bakso-mie">Bakso &amp; Mie</button>
@@ -308,7 +343,7 @@ footer b{color:#fff}
         <!-- GANTI NOMINAL HARGA DI SINI -->
         <div class="prod-price">
           <span class="pp-label">Investasi Modul (Akses Selamanya):</span>
-          <span class="pp-old">Rp 300.000</span>
+          <span class="pp-old">Rp 399.000</span>
           <span class="pp-new">Rp 150.000</span>
         </div>
         <!-- GANTI LINK MAYAR.ID / LYNK.ID DI SINI (ganti href="#checkout-segera" dengan URL pembayaran produk ini) -->
@@ -322,7 +357,7 @@ footer b{color:#fff}
         <!-- GANTI NOMINAL HARGA DI SINI -->
         <div class="prod-price">
           <span class="pp-label">Investasi Modul (Akses Selamanya):</span>
-          <span class="pp-old">Rp 300.000</span>
+          <span class="pp-old">Rp 399.000</span>
           <span class="pp-new">Rp 150.000</span>
         </div>
         <!-- GANTI LINK MAYAR.ID / LYNK.ID DI SINI (ganti href="#checkout-segera" dengan URL pembayaran produk ini) -->
@@ -336,7 +371,7 @@ footer b{color:#fff}
         <!-- GANTI NOMINAL HARGA DI SINI -->
         <div class="prod-price">
           <span class="pp-label">Investasi Modul (Akses Selamanya):</span>
-          <span class="pp-old">Rp 300.000</span>
+          <span class="pp-old">Rp 399.000</span>
           <span class="pp-new">Rp 150.000</span>
         </div>
         <!-- GANTI LINK MAYAR.ID / LYNK.ID DI SINI (ganti href="#checkout-segera" dengan URL pembayaran produk ini) -->
@@ -350,7 +385,7 @@ footer b{color:#fff}
         <!-- GANTI NOMINAL HARGA DI SINI -->
         <div class="prod-price">
           <span class="pp-label">Investasi Modul (Akses Selamanya):</span>
-          <span class="pp-old">Rp 300.000</span>
+          <span class="pp-old">Rp 399.000</span>
           <span class="pp-new">Rp 150.000</span>
         </div>
         <!-- GANTI LINK MAYAR.ID / LYNK.ID DI SINI (ganti href="#checkout-segera" dengan URL pembayaran produk ini) -->
@@ -364,7 +399,7 @@ footer b{color:#fff}
         <!-- GANTI NOMINAL HARGA DI SINI -->
         <div class="prod-price">
           <span class="pp-label">Investasi Modul (Akses Selamanya):</span>
-          <span class="pp-old">Rp 300.000</span>
+          <span class="pp-old">Rp 399.000</span>
           <span class="pp-new">Rp 150.000</span>
         </div>
         <!-- GANTI LINK MAYAR.ID / LYNK.ID DI SINI (ganti href="#checkout-segera" dengan URL pembayaran produk ini) -->
@@ -378,7 +413,7 @@ footer b{color:#fff}
         <!-- GANTI NOMINAL HARGA DI SINI -->
         <div class="prod-price">
           <span class="pp-label">Investasi Modul (Akses Selamanya):</span>
-          <span class="pp-old">Rp 300.000</span>
+          <span class="pp-old">Rp 399.000</span>
           <span class="pp-new">Rp 150.000</span>
         </div>
         <!-- GANTI LINK MAYAR.ID / LYNK.ID DI SINI (ganti href="#checkout-segera" dengan URL pembayaran produk ini) -->
@@ -392,7 +427,7 @@ footer b{color:#fff}
         <!-- GANTI NOMINAL HARGA DI SINI -->
         <div class="prod-price">
           <span class="pp-label">Investasi Modul (Akses Selamanya):</span>
-          <span class="pp-old">Rp 300.000</span>
+          <span class="pp-old">Rp 399.000</span>
           <span class="pp-new">Rp 150.000</span>
         </div>
         <!-- GANTI LINK MAYAR.ID / LYNK.ID DI SINI (ganti href="#checkout-segera" dengan URL pembayaran produk ini) -->
@@ -406,7 +441,7 @@ footer b{color:#fff}
         <!-- GANTI NOMINAL HARGA DI SINI -->
         <div class="prod-price">
           <span class="pp-label">Investasi Modul (Akses Selamanya):</span>
-          <span class="pp-old">Rp 300.000</span>
+          <span class="pp-old">Rp 399.000</span>
           <span class="pp-new">Rp 150.000</span>
         </div>
         <!-- GANTI LINK MAYAR.ID / LYNK.ID DI SINI (ganti href="#checkout-segera" dengan URL pembayaran produk ini) -->
@@ -420,7 +455,7 @@ footer b{color:#fff}
         <!-- GANTI NOMINAL HARGA DI SINI -->
         <div class="prod-price">
           <span class="pp-label">Investasi Modul (Akses Selamanya):</span>
-          <span class="pp-old">Rp 300.000</span>
+          <span class="pp-old">Rp 399.000</span>
           <span class="pp-new">Rp 150.000</span>
         </div>
         <!-- GANTI LINK MAYAR.ID / LYNK.ID DI SINI (ganti href="#checkout-segera" dengan URL pembayaran produk ini) -->
@@ -434,8 +469,8 @@ footer b{color:#fff}
         <!-- GANTI NOMINAL HARGA DI SINI -->
         <div class="prod-price">
           <span class="pp-label">Investasi Modul (Akses Selamanya):</span>
-          <span class="pp-old">Rp 300.000</span>
-          <span class="pp-new">Rp 150.000</span>
+          <span class="pp-old">Rp 249.000</span>
+          <span class="pp-new">Rp 99.000</span>
         </div>
         <!-- GANTI LINK MAYAR.ID / LYNK.ID DI SINI (ganti href="#checkout-segera" dengan URL pembayaran produk ini) -->
         <a class="btn btn-amber" href="#checkout-segera" data-product-name="Panduan &amp; Template Hitung HPP + Kontrol Kebocoran Modal">Beli Otomatis (QRIS / Transfer)</a>
