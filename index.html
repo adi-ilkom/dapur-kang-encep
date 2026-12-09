@@ -1,339 +1,434 @@
 <!DOCTYPE html>
-<html lang="id" class="scroll-smooth">
+<html lang="id">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Dapur Kang Encep — Praktisi & Mentor Kuliner Nusantara</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            espresso: '#161210',
-            charcoal: '#211B18',
-            gold: '#C89B3C',
-            goldLight: '#E5C16C',
-            cream: '#FAF6F0',
-            sand: '#EFE7DA',
-            whatsapp: '#25D366'
-          },
-          fontFamily: {
-            serif: ['"Playfair Display"', 'serif'],
-            sans: ['"Plus Jakarta Sans"', 'sans-serif']
-          }
-        }
-      }
-    }
-  </script>
-  <style>
-    body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #FAF6F0; color: #211B18; }
-    h1, h2, h3, .font-serif-title { font-family: 'Playfair Display', serif; }
-    .gold-gradient { background: linear-gradient(135deg, #C89B3C 0%, #E5C16C 50%, #B38428 100%); }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kang Encep — Konsultan & Manajemen Bisnis Kuliner (F&B) Profesional</title>
+<meta name="description" content="Bimbingan resep komersial, hitung HPP, SOP produksi, training karyawan, dan pendampingan buka cabang untuk bisnis kuliner. Visit seluruh Indonesia & online.">
+<meta name="theme-color" content="#18181B">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23D97706'/%3E%3Ctext x='32' y='43' font-size='30' font-family='Arial' font-weight='700' text-anchor='middle' fill='%2318181B'%3EKE%3C/text%3E%3C/svg%3E">
+<style>
+:root{--white:#fff;--stone:#FAFAF9;--char:#18181B;--char2:#1C1917;--amber:#D97706;--amber-h:#B45309;--wa:#16A34A;--wa-h:#15803D;--text:#292524;--muted:#57534E;--line:#E7E5E4;--r:16px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{font-family:Inter,system-ui,sans-serif;color:var(--text);background:var(--white);line-height:1.65;font-size:16px;-webkit-text-size-adjust:100%}
+h1,h2,h3,.brand b{font-family:'Plus Jakarta Sans',Inter,sans-serif;font-weight:800;line-height:1.2;color:var(--char)}
+img,iframe{max-width:100%;display:block}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+section{padding:64px 0}
+.alt{background:var(--stone)}
+.dark{background:var(--char2);color:#E7E5E4}
+.dark h2,.dark h3{color:#fff}
+.eyebrow{display:inline-block;font:700 12px/1.4 'Plus Jakarta Sans',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--amber);margin-bottom:12px}
+.sec-head{max-width:720px;margin:0 auto 40px;text-align:center}
+.sec-head h2{font-size:clamp(1.6rem,4.5vw,2.4rem)}
+.sec-head p{color:var(--muted);margin-top:12px}
+.dark .sec-head p{color:#A8A29E}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:12px 24px;border-radius:999px;border:2px solid transparent;font:700 15px/1.2 'Plus Jakarta Sans',sans-serif;text-decoration:none;cursor:pointer;transition:background .2s,transform .15s,border-color .2s;text-align:center}
+.btn:active{transform:scale(.98)}
+.btn-wa{background:var(--wa);color:#fff}.btn-wa:hover{background:var(--wa-h)}
+.btn-amber{background:var(--amber);color:#fff}.btn-amber:hover{background:var(--amber-h)}
+.btn-ghost{border-color:rgba(255,255,255,.35);color:#fff}.btn-ghost:hover{border-color:var(--amber);color:#FBBF24}
+.btn-line{border-color:var(--char);color:var(--char)}.btn-line:hover{background:var(--char);color:#fff}
+.btn-lg{min-height:56px;padding:14px 32px;font-size:16px}
+.btn svg{width:20px;height:20px;flex:none}
+.btn:focus-visible,a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid #FBBF24;outline-offset:2px}
+
+/* nav */
+header{position:sticky;top:0;z-index:50;background:rgba(24,24,27,.96);backdrop-filter:blur(8px);border-bottom:1px solid rgba(255,255,255,.08)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:68px;gap:12px}
+.brand{text-decoration:none;display:flex;flex-direction:column;line-height:1.15}
+.brand b{color:#fff;font-size:18px;letter-spacing:.04em}
+.brand small{color:#FBBF24;font-size:11px;font-weight:500}
+.menu{display:none;gap:26px;list-style:none}
+.menu a{color:#D6D3D1;text-decoration:none;font-size:14px;font-weight:500}
+.menu a:hover{color:#FBBF24}
+.nav-r{display:flex;align-items:center;gap:8px}
+.nav-r .btn{min-height:44px;padding:8px 16px;font-size:13px}
+.burger{width:48px;height:48px;background:none;border:0;cursor:pointer;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px}
+.burger span{width:24px;height:2px;background:#fff;transition:.2s}
+.burger[aria-expanded=true] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.burger[aria-expanded=true] span:nth-child(2){opacity:0}
+.burger[aria-expanded=true] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.mobile{display:none;background:var(--char);border-top:1px solid rgba(255,255,255,.08);padding:8px 20px 16px}
+.mobile.open{display:block}
+.mobile a{display:flex;align-items:center;min-height:48px;color:#E7E5E4;text-decoration:none;font-weight:500;border-bottom:1px solid rgba(255,255,255,.07)}
+@media(min-width:900px){.menu{display:flex}.burger,.mobile{display:none!important}}
+@media(max-width:380px){.nav-r .btn{padding:8px 12px;font-size:12px}}
+
+/* hero */
+.hero{background:var(--char);color:#E7E5E4;padding:48px 0 64px}
+.hero-grid{display:grid;gap:36px;align-items:center}
+.badge{display:inline-block;padding:8px 14px;border:1px solid rgba(217,119,6,.5);background:rgba(217,119,6,.12);color:#FBBF24;border-radius:999px;font:700 11px/1.4 'Plus Jakarta Sans',sans-serif;letter-spacing:.06em;margin-bottom:18px}
+.hero h1{color:#fff;font-size:clamp(1.75rem,6vw,3rem)}
+.hero p.sub{margin:18px 0 28px;font-size:1.05rem;color:#D6D3D1}
+.cta-row{display:flex;flex-direction:column;gap:12px}
+.photo{position:relative;max-width:380px;margin:0 auto;width:100%}
+.photo .frame{border-radius:24px;overflow:hidden;border:2px solid rgba(217,119,6,.6);aspect-ratio:4/5;background:#292524;box-shadow:0 24px 50px rgba(0,0,0,.45)}
+.photo img{width:100%;height:100%;object-fit:cover;object-position:center 20%}
+.cred{position:absolute;left:12px;right:12px;bottom:-22px;background:#fff;color:var(--char);border-radius:14px;padding:14px 16px;font-size:13px;font-weight:600;line-height:1.45;box-shadow:0 12px 30px rgba(0,0,0,.35);border-left:4px solid var(--amber)}
+.hero .photo{margin-bottom:24px}
+@media(min-width:640px){.cta-row{flex-direction:row}}
+@media(min-width:900px){.hero{padding:80px 0 90px}.hero-grid{grid-template-columns:1.2fr .8fr;gap:56px}}
+
+/* cards */
+.grid{display:grid;gap:20px}
+@media(min-width:760px){.g3{grid-template-columns:repeat(3,1fr)}.g2{grid-template-columns:repeat(2,1fr)}}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:28px 24px;display:flex;flex-direction:column;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.card h3{font-size:1.15rem;margin-bottom:10px}
+.card p{color:var(--muted);font-size:15px}
+.pain .ico{width:48px;height:48px;border-radius:12px;background:#FEF3C7;color:var(--amber-h);display:grid;place-items:center;font:800 20px 'Plus Jakarta Sans';margin-bottom:16px}
+.pillar{position:relative;padding-top:36px}
+.pillar .num{position:absolute;top:16px;right:20px;font:800 44px/1 'Plus Jakarta Sans';color:#FDE68A}
+.pillar .more{margin-top:auto;padding-top:18px;color:var(--amber-h);font-weight:700;text-decoration:none;font-size:15px;display:inline-flex;align-items:center;min-height:48px}
+.pillar .more:hover{color:var(--amber)}
+
+/* methods */
+.method{border-radius:20px;padding:32px 26px;display:flex;flex-direction:column}
+.m-prem{background:var(--char);color:#E7E5E4;border:2px solid var(--amber)}
+.m-prem h3{color:#fff}
+.m-prac{background:#fff;border:2px solid var(--line)}
+.tag{align-self:flex-start;font:700 11px/1 'Plus Jakarta Sans';letter-spacing:.07em;padding:7px 12px;border-radius:999px;margin-bottom:16px}
+.m-prem .tag{background:var(--amber);color:#fff}
+.m-prac .tag{background:#FEF3C7;color:var(--amber-h)}
+.method h3{font-size:1.3rem;margin-bottom:16px}
+.method ul{list-style:none;display:grid;gap:12px;margin-bottom:26px}
+.method li{padding-left:28px;position:relative;font-size:15px}
+.method li::before{content:"";position:absolute;left:0;top:5px;width:16px;height:16px;border-radius:50%;background:var(--amber) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.5l2.5 2.5L12 5.5' fill='none' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E")}
+.method .btn{margin-top:auto}
+
+/* catalog */
+.prod .badge-p{font:700 11px 'Plus Jakarta Sans';letter-spacing:.06em;color:var(--amber-h);text-transform:uppercase;margin-bottom:10px}
+.prod .btn{margin-top:22px;width:100%}
+.prod .help{margin-top:12px;font-size:13px;text-align:center;color:var(--muted)}
+.prod .help a{color:var(--wa-h);font-weight:600}
+.prod .tagline{margin-top:14px;font-size:13px;font-weight:600;color:var(--char)}
+
+/* gallery */
+.gal-grid{display:grid;gap:20px}
+@media(min-width:640px){.gal-grid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1000px){.gal-grid{grid-template-columns:repeat(4,1fr)}}
+.gi{background:var(--char);border:1px solid rgba(255,255,255,.1);border-radius:var(--r);padding:12px;display:flex;flex-direction:column}
+.gi .media{aspect-ratio:9/16;border-radius:10px;overflow:hidden;background:#000}
+.gi .media iframe,.gi .media img{width:100%;height:100%;border:0;object-fit:cover;object-position:center 20%}
+.gi h3{font-size:1rem;color:#FBBF24;margin:14px 4px 4px}
+.gi p{font-size:14px;color:#A8A29E;margin:0 4px 4px}
+
+/* faq */
+.faq{max-width:780px;margin:0 auto;display:grid;gap:12px}
+details{background:#fff;border:1px solid var(--line);border-radius:14px}
+summary{list-style:none;cursor:pointer;padding:18px 54px 18px 20px;font:700 16px/1.4 'Plus Jakarta Sans';color:var(--char);position:relative;min-height:56px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:20px;top:50%;transform:translateY(-50%);font-size:26px;color:var(--amber);transition:.2s}
+details[open] summary::after{content:"–"}
+details[open]{border-color:var(--amber)}
+details p{padding:0 20px 20px;color:var(--muted);font-size:15px}
+
+/* closing */
+.closing{background:var(--char);text-align:center;padding:72px 0}
+.closing h2{color:#fff;font-size:clamp(1.6rem,5vw,2.5rem);max-width:800px;margin:0 auto 16px}
+.closing p{color:#D6D3D1;max-width:620px;margin:0 auto 30px}
+footer{background:#0C0A09;color:#A8A29E;text-align:center;padding:28px 20px 96px;font-size:13px}
+footer b{color:#fff}
+
+/* floating wa */
+.fab{position:fixed;right:16px;bottom:16px;z-index:60;display:flex;align-items:center;gap:10px;min-height:56px;padding:0 20px 0 16px;border-radius:999px;background:var(--wa);color:#fff;text-decoration:none;font:700 14px 'Plus Jakarta Sans';box-shadow:0 8px 24px rgba(0,0,0,.3)}
+.fab:hover{background:var(--wa-h)}
+.fab svg{width:28px;height:28px}
+
+/* modal */
+.modal{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.7);display:none;align-items:center;justify-content:center;padding:20px}
+.modal.open{display:flex}
+.box{background:#fff;border-radius:20px;max-width:440px;width:100%;padding:32px 26px;position:relative;text-align:center}
+.box h3{font-size:1.3rem;margin:10px 0}
+.box p{color:var(--muted);font-size:15px;margin-bottom:22px}
+.box .x{position:absolute;top:8px;right:8px;width:48px;height:48px;border:0;background:none;font-size:22px;cursor:pointer;color:var(--muted)}
+.box .pn{font-weight:700;color:var(--char)}
+.box .ic{width:56px;height:56px;margin:0 auto;border-radius:50%;background:#FEF3C7;display:grid;place-items:center;font-size:26px}
+.box .btn{width:100%}
+</style>
 </head>
-<body class="antialiased selection:bg-gold selection:text-espresso">
+<body>
 
-  <!-- Navigasi -->
-  <header class="sticky top-0 z-40 bg-espresso/95 backdrop-blur-md border-b border-gold/20 text-cream">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
-      <a href="#" class="flex items-center gap-3">
-        <div class="w-10 h-10 rounded-full gold-gradient flex items-center justify-center text-espresso font-serif font-bold text-xl shadow-md">
-          KE
-        </div>
-        <div>
-          <span class="block font-serif text-lg sm:text-xl font-bold tracking-wide text-cream">Dapur Kang Encep</span>
-          <span class="block text-[11px] uppercase tracking-widest text-goldLight">Praktisi Kuliner</span>
-        </div>
-      </a>
+<!-- SVG sprite ikon WhatsApp -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="wa" viewBox="0 0 16 16"><path fill="currentColor" d="M13.601 2.326A7.85 7.85 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.9 7.9 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.9 7.9 0 0 0 13.6 2.326zM7.994 14.521a6.6 6.6 0 0 1-3.356-.92l-.24-.144-2.49.652.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.56 6.56 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592m3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.065-.315-.099-.445.099-.133.197-.513.646-.627.775-.114.133-.232.148-.43.05-.197-.1-.836-.308-1.592-.985-.59-.525-.985-1.175-1.103-1.372-.114-.198-.011-.304.088-.403.087-.088.197-.232.296-.346.1-.114.133-.198.198-.33.065-.134.034-.248-.015-.347-.05-.099-.445-1.076-.612-1.47-.16-.389-.323-.335-.445-.34-.114-.007-.247-.007-.38-.007a.73.73 0 0 0-.529.247c-.182.198-.691.677-.691 1.654s.71 1.916.81 2.049c.098.133 1.394 2.132 3.383 2.992.47.205.84.326 1.129.418.475.152.904.129 1.246.08.38-.058 1.171-.48 1.338-.943.164-.464.164-.86.114-.943-.049-.084-.182-.133-.38-.232"/></symbol></svg>
 
-      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-cream/80">
-        <a href="#tentang" class="hover:text-goldLight transition">Profil</a>
-        <a href="#video-bimbingan" class="hover:text-goldLight transition">Bukti Lapangan</a>
-        <a href="#program" class="hover:text-goldLight transition">Menu Bimbingan</a>
-      </nav>
-
-      <div class="flex items-center gap-3">
-        <button onclick="bukaModal()" class="flex items-center gap-1.5 px-4 py-2 text-xs sm:text-sm font-semibold border border-gold/50 text-goldLight rounded-full hover:bg-gold/10 transition">
-          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="M13.601 2.326A7.85 7.85 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.9 7.9 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.9 7.9 0 0 0 13.6 2.326zM7.994 14.521a6.6 6.6 0 0 1-3.356-.92l-.24-.144-2.49.652.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.56 6.56 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592m3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.065-.315-.099-.445.099-.133.197-.513.646-.627.775-.114.133-.232.148-.43.05-.197-.1-.836-.308-1.592-.985-.59-.525-.985-1.175-1.103-1.372-.114-.198-.011-.304.088-.403.087-.088.197-.232.296-.346.1-.114.133-.198.198-.33.065-.134.034-.248-.015-.347-.05-.099-.445-1.076-.612-1.47-.16-.389-.323-.335-.445-.34-.114-.007-.247-.007-.38-.007a.73.73 0 0 0-.529.247c-.182.198-.691.677-.691 1.654s.71 1.916.81 2.049c.098.133 1.394 2.132 3.383 2.992.47.205.84.326 1.129.418.475.152.904.129 1.246.08.38-.058 1.171-.48 1.338-.943.164-.464.164-.86.114-.943-.049-.084-.182-.133-.38-.232"/></svg>
-          Hubungi Kami
-        </button>
-      </div>
-    </div>
-  </header>
-
-  <!-- HERO SECTION (FOTO 1) -->
-  <section class="relative bg-espresso text-cream py-16 sm:py-24 border-b border-gold/20">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="grid lg:grid-cols-2 gap-12 items-center">
-        
-        <div class="space-y-6">
-          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gold/15 border border-gold/40 text-goldLight text-xs font-semibold tracking-wider uppercase">
-            <span>★ Solusi Resep Usaha (UMKM) & Rumahan</span>
-          </div>
-          <h1 class="text-3xl sm:text-5xl font-bold leading-tight text-cream">
-            Kuasai Resep Otentik Langsung dari <span class="text-goldLight italic">Pakar Rasa.</span>
-          </h1>
-          <p class="text-base sm:text-lg text-cream/80 leading-relaxed">
-            Bersama <strong>Kang Encep</strong>, temukan rahasia aneka masakan komersial dengan takaran pasti dan rasa konsisten. Tersedia layanan bimbingan fleksibel yang menyesuaikan kebutuhan Anda:
-          </p>
-
-          <!-- Banner Metode Belajar -->
-          <div class="bg-charcoal/50 border border-gold/30 rounded-xl p-4 flex flex-col sm:flex-row gap-4 items-center sm:items-start">
-            <div class="flex-1 flex gap-3 items-center">
-              <div class="w-10 h-10 rounded-full bg-gold/20 text-gold flex items-center justify-center shrink-0">📍</div>
-              <div>
-                <h4 class="font-bold text-sm text-goldLight">Kunjungan Langsung (Visit)</h4>
-                <p class="text-xs text-cream/70 mt-0.5">Kang Encep datang ke rumah atau tempat usaha Anda untuk praktik langsung.</p>
-              </div>
-            </div>
-            <div class="w-px h-10 bg-white/10 hidden sm:block"></div>
-            <div class="flex-1 flex gap-3 items-center">
-              <div class="w-10 h-10 rounded-full bg-gold/20 text-gold flex items-center justify-center shrink-0">💻</div>
-              <div>
-                <h4 class="font-bold text-sm text-goldLight">Bimbingan Online</h4>
-                <p class="text-xs text-cream/70 mt-0.5">Pendampingan jarak jauh praktis tanpa terkendala jarak dan kota.</p>
-              </div>
-            </div>
-          </div>
-
-          <div class="pt-4">
-            <button onclick="bukaModal()" class="gold-gradient flex items-center justify-center gap-2.5 text-espresso font-bold px-8 py-4 rounded-full shadow-xl hover:scale-105 transition w-full sm:w-auto">
-              <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="currentColor" viewBox="0 0 16 16"><path d="M13.601 2.326A7.85 7.85 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.9 7.9 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.9 7.9 0 0 0 13.6 2.326zM7.994 14.521a6.6 6.6 0 0 1-3.356-.92l-.24-.144-2.49.652.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.56 6.56 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592m3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.065-.315-.099-.445.099-.133.197-.513.646-.627.775-.114.133-.232.148-.43.05-.197-.1-.836-.308-1.592-.985-.59-.525-.985-1.175-1.103-1.372-.114-.198-.011-.304.088-.403.087-.088.197-.232.296-.346.1-.114.133-.198.198-.33.065-.134.034-.248-.015-.347-.05-.099-.445-1.076-.612-1.47-.16-.389-.323-.335-.445-.34-.114-.007-.247-.007-.38-.007a.73.73 0 0 0-.529.247c-.182.198-.691.677-.691 1.654s.71 1.916.81 2.049c.098.133 1.394 2.132 3.383 2.992.47.205.84.326 1.129.418.475.152.904.129 1.246.08.38-.058 1.171-.48 1.338-.943.164-.464.164-.86.114-.943-.049-.084-.182-.133-.38-.232"/></svg>
-              Konsultasi Jadwal & Menu
-            </button>
-          </div>
-        </div>
-
-        <div class="relative mx-auto max-w-sm">
-          <div class="relative rounded-3xl overflow-hidden border-2 border-gold/60 bg-charcoal shadow-2xl aspect-[4/5]">
-            <img data-photo-file="chef1" src="https://images.unsplash.com/photo-1556910103-1c02745aae4d?auto=format&fit=crop&w=900&q=80" alt="Kang Encep" class="w-full h-full object-cover object-[center_18%]" />
-            <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-espresso via-espresso/80 to-transparent p-6 pt-16">
-              <p class="text-goldLight text-xs font-semibold uppercase tracking-widest">Mentor & Praktisi Kuliner</p>
-              <p class="font-serif text-2xl font-bold text-cream">Kang Encep</p>
-            </div>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- PROFIL SEDERHANA (FOTO 2) -->
-  <section id="tentang" class="py-16 sm:py-24 bg-cream">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="grid lg:grid-cols-2 gap-12 items-center">
-        
-        <div class="order-2 lg:order-1 relative mx-auto max-w-sm">
-          <div class="rounded-3xl overflow-hidden shadow-xl border-4 border-white aspect-[4/5] bg-sand">
-            <img data-photo-file="chef2" src="https://images.unsplash.com/photo-1507048331197-7d4ac70811cf?auto=format&fit=crop&w=900&q=80" alt="Kang Encep di Dapur" class="w-full h-full object-cover object-[center_20%]" />
-          </div>
-        </div>
-
-        <div class="order-1 lg:order-2 space-y-6">
-          <span class="text-xs font-bold uppercase tracking-widest text-gold bg-gold/10 px-3.5 py-1.5 rounded-full">Keahlian Lapangan</span>
-          <h2 class="text-3xl sm:text-4xl font-bold text-espresso leading-snug">
-            Seni Memasak Nyata untuk Skala Usaha & Rumahan
-          </h2>
-          <p class="text-charcoal/80 leading-relaxed text-lg">
-            <strong>Kang Encep</strong> adalah praktisi kuliner sejati yang telah lama mendedikasikan ilmunya untuk terjun langsung ke lapangan, membantu para pelaku usaha kecil, menengah, hingga skala rumah makan untuk menstandarkan kualitas rasa mereka.
-          </p>
-          <p class="text-charcoal/80 leading-relaxed">
-            Tidak ada teori bumbu yang rumit. Di setiap bimbingannya, Kang Encep membagikan hitungan modal yang akurat, trik memilih bahan baku segar, dan teknik memasak yang efisien. Gaya mengajarnya yang membumi, sabar, dan sangat ramah membuat siapa saja bisa menghasilkan hidangan kelas atas secara konsisten, meskipun belum pernah memegang wajan sebelumnya.
-          </p>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- PROGRAM KELAS BERAGAM -->
-  <section id="program" class="py-16 sm:py-24 bg-sand/40 border-t border-sand">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="text-center max-w-2xl mx-auto mb-12">
-        <span class="text-xs font-bold uppercase tracking-widest text-gold text-espresso">Spesialisasi Kang Encep</span>
-        <h2 class="text-3xl sm:text-4xl font-bold text-espresso mt-2">Daftar Materi Bimbingan</h2>
-        <p class="text-charcoal/70 mt-3 text-sm sm:text-base">Berpengalaman menangani puluhan jenis masakan. Anda bebas memilih materi mana yang ingin difokuskan untuk bimbingan Anda.</p>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        
-        <!-- Menu 1 -->
-        <div class="bg-white p-6 rounded-3xl border border-sand shadow-sm hover:shadow-md transition">
-          <div class="w-12 h-12 bg-gold/10 rounded-full flex items-center justify-center text-gold text-xl font-bold mb-4">🍲</div>
-          <h3 class="text-lg font-bold text-espresso">Olahan Bakso & Mie Nusantara</h3>
-          <p class="text-sm text-charcoal/70 mt-2 leading-relaxed">Rahasia membuat bakso urat/halus yang kenyal berkulit, racikan kuah kaldu sapi pekat, hingga bakmi ayam jamur halal komersial.</p>
-        </div>
-
-        <!-- Menu 2 -->
-        <div class="bg-white p-6 rounded-3xl border border-sand shadow-sm hover:shadow-md transition">
-          <div class="w-12 h-12 bg-gold/10 rounded-full flex items-center justify-center text-gold text-xl font-bold mb-4">🥟</div>
-          <h3 class="text-lg font-bold text-espresso">Aneka Jajanan & Gorengan</h3>
-          <p class="text-sm text-charcoal/70 mt-2 leading-relaxed">Spesialis <strong>Batagor Bandung</strong> yang garing di luar lembut di dalam, Siomay ikan otentik, beserta bumbu kacang gurih legit yang awet lama.</p>
-        </div>
-
-        <!-- Menu 3 -->
-        <div class="bg-white p-6 rounded-3xl border border-sand shadow-sm hover:shadow-md transition">
-          <div class="w-12 h-12 bg-gold/10 rounded-full flex items-center justify-center text-gold text-xl font-bold mb-4">🍖</div>
-          <h3 class="text-lg font-bold text-espresso">Olahan Daging & Kuah Rempah</h3>
-          <p class="text-sm text-charcoal/70 mt-2 leading-relaxed">Cara memproses daging agar empuk tanpa hancur. Cocok untuk menu <strong>Tengkleng Spesial</strong>, Gulai Kambing, hingga Soto Betawi kaya rempah.</p>
-        </div>
-
-        <!-- Menu 4 -->
-        <div class="bg-white p-6 rounded-3xl border border-sand shadow-sm hover:shadow-md transition">
-          <div class="w-12 h-12 bg-gold/10 rounded-full flex items-center justify-center text-gold text-xl font-bold mb-4">🍛</div>
-          <h3 class="text-lg font-bold text-espresso">Chinese Food & Oriental Halal</h3>
-          <p class="text-sm text-charcoal/70 mt-2 leading-relaxed">Bimbingan masakan wajan panas (Wok). Meliputi aneka Nasi Goreng Oriental, Capcay Seafood, Sapo Tahu, hingga bumbu siram kental.</p>
-        </div>
-
-        <!-- Menu 5 -->
-        <div class="bg-white p-6 rounded-3xl border border-sand shadow-sm hover:shadow-md transition">
-          <div class="w-12 h-12 bg-gold/10 rounded-full flex items-center justify-center text-gold text-xl font-bold mb-4">🍗</div>
-          <h3 class="text-lg font-bold text-espresso">Masakan Rumahan & Katering</h3>
-          <p class="text-sm text-charcoal/70 mt-2 leading-relaxed">Kuasai bumbu dasar serbaguna untuk produksi skala besar. Tersedia menu Ayam Bakar Taliwang, Rendang, Ayam Goreng Lengkuas, dll.</p>
-        </div>
-
-        <!-- Menu 6 (Teks Diperbaiki) -->
-        <div class="bg-white p-6 rounded-3xl border border-sand shadow-sm hover:shadow-md transition">
-          <div class="w-12 h-12 bg-gold/10 rounded-full flex items-center justify-center text-gold text-xl font-bold mb-4">🤝</div>
-          <h3 class="text-lg font-bold text-espresso">Menu Bebas & Konsultasi</h3>
-          <p class="text-sm text-charcoal/70 mt-2 leading-relaxed">Punya permintaan masakan tertentu untuk restoran Anda? Kang Encep siap membedah resep khusus sesuai kebutuhan dan target rasa Anda.</p>
-        </div>
-
-      </div>
-
-      <!-- Tombol tunggal untuk seluruh layanan -->
-      <div class="mt-12 text-center flex justify-center">
-        <button onclick="bukaModal()" class="gold-gradient flex items-center justify-center gap-3 text-espresso font-bold px-10 py-4 rounded-full shadow-lg hover:scale-105 transition w-full sm:w-auto">
-          <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="currentColor" viewBox="0 0 16 16"><path d="M13.601 2.326A7.85 7.85 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.9 7.9 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.9 7.9 0 0 0 13.6 2.326zM7.994 14.521a6.6 6.6 0 0 1-3.356-.92l-.24-.144-2.49.652.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.56 6.56 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592m3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.065-.315-.099-.445.099-.133.197-.513.646-.627.775-.114.133-.232.148-.43.05-.197-.1-.836-.308-1.592-.985-.59-.525-.985-1.175-1.103-1.372-.114-.198-.011-.304.088-.403.087-.088.197-.232.296-.346.1-.114.133-.198.198-.33.065-.134.034-.248-.015-.347-.05-.099-.445-1.076-.612-1.47-.16-.389-.323-.335-.445-.34-.114-.007-.247-.007-.38-.007a.73.73 0 0 0-.529.247c-.182.198-.691.677-.691 1.654s.71 1.916.81 2.049c.098.133 1.394 2.132 3.383 2.992.47.205.84.326 1.129.418.475.152.904.129 1.246.08.38-.058 1.171-.48 1.338-.943.164-.464.164-.86.114-.943-.049-.084-.182-.133-.38-.232"/></svg>
-          Pesan Bimbingan (Online / Datang Langsung)
-        </button>
-      </div>
-    </div>
-  </section>
-
-  <!-- VIDEO JEJER -->
-  <section id="video-bimbingan" class="py-16 sm:py-24 bg-espresso text-cream border-t border-gold/20">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="text-center max-w-2xl mx-auto mb-12">
-        <span class="text-xs font-bold uppercase tracking-widest text-goldLight">Bukti Lapangan</span>
-        <h2 class="text-3xl sm:text-4xl font-bold mt-2">Cuplikan Praktik Bimbingan</h2>
-        <p class="text-cream/75 mt-3">Suasana saat Kang Encep membagikan ilmunya langsung kepada para mitra usaha.</p>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-        <!-- Video 1 -->
-        <div class="bg-charcoal rounded-2xl p-4 border border-gold/20 shadow-lg">
-          <div class="w-full aspect-[9/16] bg-black rounded-xl overflow-hidden mb-4">
-            <iframe class="w-full h-full" src="https://www.youtube.com/embed/uMvpXgbJH_8?rel=0" title="Bimbingan Usaha Bakso" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-          </div>
-          <h3 class="text-lg font-bold text-goldLight">Praktik Bakso di Rembang</h3>
-          <p class="text-sm text-cream/70 mt-2">Bimbingan pembuatan bakso ekonomis hasil garing, kenyal, dan berkulit.</p>
-        </div>
-        <!-- Video 2 -->
-        <div class="bg-charcoal rounded-2xl p-4 border border-gold/20 shadow-lg">
-          <div class="w-full aspect-[9/16] bg-black rounded-xl overflow-hidden mb-4">
-            <iframe class="w-full h-full" src="https://www.youtube.com/embed/Q0DHTTG9mxU?rel=0" title="Bimbingan Bakmi Halal" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-          </div>
-          <h3 class="text-lg font-bold text-goldLight">Pembuatan Bakmi Halal</h3>
-          <p class="text-sm text-cream/70 mt-2">Ekstraksi kaldu dan minyak ayam kampung wangi untuk usaha bakmi.</p>
-        </div>
-        <!-- Video 3 -->
-        <div class="bg-charcoal rounded-2xl p-4 border border-gold/20 shadow-lg">
-          <div class="w-full aspect-[9/16] bg-black rounded-xl overflow-hidden mb-4">
-            <iframe class="w-full h-full" src="https://www.youtube.com/embed/XGxVTmUmgYc?rel=0" title="Review Tekstur Bakso" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-          </div>
-          <h3 class="text-lg font-bold text-goldLight">Review Tekstur Produk</h3>
-          <p class="text-sm text-cream/70 mt-2">Melihat langsung hasil racikan Kang Encep yang berserat dan membal.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- FOOTER -->
-  <footer class="bg-charcoal text-cream/60 py-8 text-center text-xs border-t border-white/10">
-    <div class="max-w-7xl mx-auto px-4">
-      <p class="font-serif text-base text-goldLight font-semibold">Dapur Kang Encep</p>
-      <p class="mt-1">© 2026 Bimbingan Kuliner Praktis. Seluruh Hak Cipta Dilindungi.</p>
-    </div>
-  </footer>
-
-  <!-- MODAL FORMULIR WHATSAPP WARNA HIJAU -->
-  <div id="modalKontak" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-cream rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl border border-gold/40 relative">
-      <button onclick="tutupModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-sand text-espresso font-bold hover:bg-gold/30 transition">✕</button>
-      <h3 class="text-2xl font-bold text-espresso mb-1">Pesan Bimbingan</h3>
-      <p class="text-xs text-charcoal/70 mb-5">Pesan akan dikirim otomatis ke WhatsApp manajemen Kang Encep.</p>
-
-      <form onsubmit="kirimWA(event)" class="space-y-4">
-        <div>
-          <label class="block text-xs font-semibold text-espresso mb-1">Nama Anda *</label>
-          <input id="waNama" type="text" required class="w-full px-4 py-2.5 rounded-xl border border-sand bg-white text-sm focus:border-whatsapp outline-none" />
-        </div>
-        <div>
-          <label class="block text-xs font-semibold text-espresso mb-1">Materi Masakan / Request *</label>
-          <input id="waMateri" type="text" placeholder="Misal: Batagor / Bakso / Tengkleng" required class="w-full px-4 py-2.5 rounded-xl border border-sand bg-white text-sm focus:border-whatsapp outline-none" />
-        </div>
-        <div>
-          <label class="block text-xs font-semibold text-espresso mb-1">Pilihan Metode Belajar *</label>
-          <select id="waMetode" class="w-full px-4 py-2.5 rounded-xl border border-sand bg-white text-sm focus:border-whatsapp outline-none">
-            <option value="Kunjungan Langsung (Visit ke Lokasi)">Kunjungan Langsung (Visit ke Lokasi)</option>
-            <option value="Bimbingan Online (Jarak Jauh)">Bimbingan Online (Jarak Jauh)</option>
-          </select>
-        </div>
-        <div>
-          <label class="block text-xs font-semibold text-espresso mb-1">Kota / Lokasi Anda *</label>
-          <input id="waLokasi" type="text" placeholder="Misal: Tangerang / Rembang" required class="w-full px-4 py-2.5 rounded-xl border border-sand bg-white text-sm focus:border-whatsapp outline-none" />
-        </div>
-        
-        <!-- Tombol WhatsApp warna hijau khas WA -->
-        <button type="submit" class="w-full flex items-center justify-center gap-2 py-3.5 rounded-xl bg-whatsapp text-white font-bold text-sm hover:bg-green-600 transition mt-2 shadow-lg">
-          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 16 16"><path d="M13.601 2.326A7.85 7.85 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.9 7.9 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.9 7.9 0 0 0 13.6 2.326zM7.994 14.521a6.6 6.6 0 0 1-3.356-.92l-.24-.144-2.49.652.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.56 6.56 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592m3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.065-.315-.099-.445.099-.133.197-.513.646-.627.775-.114.133-.232.148-.43.05-.197-.1-.836-.308-1.592-.985-.59-.525-.985-1.175-1.103-1.372-.114-.198-.011-.304.088-.403.087-.088.197-.232.296-.346.1-.114.133-.198.198-.33.065-.134.034-.248-.015-.347-.05-.099-.445-1.076-.612-1.47-.16-.389-.323-.335-.445-.34-.114-.007-.247-.007-.38-.007a.73.73 0 0 0-.529.247c-.182.198-.691.677-.691 1.654s.71 1.916.81 2.049c.098.133 1.394 2.132 3.383 2.992.47.205.84.326 1.129.418.475.152.904.129 1.246.08.38-.058 1.171-.48 1.338-.943.164-.464.164-.86.114-.943-.049-.084-.182-.133-.38-.232"/></svg>
-          Kirim Pesan ke WhatsApp
-        </button>
-      </form>
+<!-- 1. NAVBAR -->
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="Kang Encep">
+      <b>KANG ENCEP</b><small>Konsultan &amp; Manajemen F&amp;B</small>
+    </a>
+    <ul class="menu">
+      <li><a href="#masalah">Masalah Usaha</a></li>
+      <li><a href="#layanan">4 Pilar Layanan</a></li>
+      <li><a href="#metode">Visit &amp; Online</a></li>
+      <li><a href="#katalog">Modul Resep &amp; HPP</a></li>
+      <li><a href="#dokumentasi">Bukti Lapangan</a></li>
+    </ul>
+    <div class="nav-r">
+      <a class="btn btn-wa" data-wa="Halo Tim Kang Encep, saya ingin konsultasi mengenai manajemen & pengembangan usaha kuliner saya." href="https://wa.me/62895600000054" target="_blank" rel="noopener"><svg><use href="#wa"/></svg>Konsultasi WA</a>
+      <button class="burger" id="burger" aria-label="Buka menu" aria-expanded="false" aria-controls="mobile"><span></span><span></span><span></span></button>
     </div>
   </div>
+  <nav class="mobile" id="mobile">
+    <a href="#masalah">Masalah Usaha</a>
+    <a href="#layanan">4 Pilar Layanan</a>
+    <a href="#metode">Visit &amp; Online</a>
+    <a href="#katalog">Modul Resep &amp; HPP</a>
+    <a href="#dokumentasi">Bukti Lapangan</a>
+  </nav>
+</header>
 
-  <script>
-    const NOMOR_WA = "62895600000054"; 
+<main id="top">
 
-    function bukaModal() { document.getElementById('modalKontak').classList.remove('hidden'); }
-    function tutupModal() { document.getElementById('modalKontak').classList.add('hidden'); }
+<!-- 2. HERO -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="badge">PRAKTISI &amp; KONSULTAN MANAJEMEN BISNIS KULINER INDONESIA</span>
+      <h1>Jualan Ramai Tapi Profit Tidak Terlihat? Saatnya Rapikan Resep, HPP, dan Sistem Manajemen Usaha Anda.</h1>
+      <p class="sub">Bimbingan langsung dari praktisi lapangan, Kang Encep. Mengawal bisnis kuliner Anda dari nol di dapur—mulai dari formulasi resep komersial Indonesian Food, bedah modal HPP akurat, SOP produksi &amp; pelayanan, hingga pendampingan buka cabang.</p>
+      <div class="cta-row">
+        <a class="btn btn-wa btn-lg" data-wa="Halo Tim Kang Encep, saya ingin konsultasi mengenai manajemen & pengembangan usaha kuliner saya." href="https://wa.me/62895600000054" target="_blank" rel="noopener"><svg><use href="#wa"/></svg>Konsultasi Bisnis via WhatsApp</a>
+        <a class="btn btn-ghost btn-lg" href="#layanan">Lihat 4 Pilar Layanan</a>
+      </div>
+    </div>
+    <div class="photo">
+      <div class="frame">
+        <img data-photo-file="chef1" alt="Kang Encep, praktisi dapur dan konsultan manajemen F&B" width="900" height="1125" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 500'%3E%3Crect width='400' height='500' fill='%23292524'/%3E%3Ctext x='200' y='270' font-size='90' font-family='Arial' font-weight='700' text-anchor='middle' fill='%23D97706'%3EKE%3C/text%3E%3C/svg%3E">
+      </div>
+      <div class="cred">Praktisi Dapur &amp; Manajemen F&amp;B •<br>Melayani Visit Seluruh Indonesia &amp; Online</div>
+    </div>
+  </div>
+</section>
 
-    function kirimWA(e) {
+<!-- 3. MASALAH -->
+<section id="masalah" class="alt">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Masalah Usaha</span>
+      <h2>Apakah Usaha Kuliner Anda Sedang Mengalami Hal Ini?</h2>
+      <p>Banyak usaha kuliner terlihat ramai pembeli setiap hari, namun pemiliknya tetap pusing saat tutup buku di akhir bulan.</p>
+    </div>
+    <div class="grid g3">
+      <article class="card pain"><div class="ico">1</div><h3>Omzet Ramai, Uang Tidak Terlihat</h3><p>Penyebab utamanya bukan sekadar sepi pembeli, melainkan salah hitung HPP (Harga Pokok Penjualan), penyusutan bahan tidak terukur, dan biaya kecil di dapur yang bocor terus-menerus.</p></article>
+      <article class="card pain"><div class="ico">2</div><h3>Rasa Masakan Berubah Saat Karyawan Ganti</h3><p>Usaha belum memiliki takaran paten dan SOP produksi yang jelas, sehingga pemilik terpaksa turun tangan menjaga dapur setiap hari.</p></article>
+      <article class="card pain"><div class="ico">3</div><h3>Bingung &amp; Takut Gagal Saat Mau Buka Cabang</h3><p>Sistem operasional toko belum siap diduplikasi, rekrutmen karyawan asal-asalan, dan standar pelayanan cabang baru sulit dikontrol.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- 4. LAYANAN -->
+<section id="layanan">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Layanan</span>
+      <h2>4 Pilar Layanan Bimbingan &amp; Manajemen Kang Encep</h2>
+      <p>Solusi menyeluruh untuk merintis usaha dari nol maupun membenahi sistem operasional bisnis kuliner yang sudah berjalan.</p>
+    </div>
+    <div class="grid g2">
+      <article class="card pillar"><span class="num">01</span><h3>Bimbingan Resep Semua Menu Indonesian Food &amp; Hitung HPP</h3><p>Formulasi resep komersial dengan takaran pasti dan rasa konsisten (Bakso, Mie Ayam, Batagor, Siomay, Tengkleng, Soto, Chinese Food Halal, hingga menu katering/request khusus), dilengkapi bedah perhitungan HPP akurat agar margin keuntungan aman untuk dijual.</p><a class="more" data-wa="Halo Tim Kang Encep, saya ingin tanya paket bimbingan resep & hitung HPP." href="https://wa.me/62895600000054" target="_blank" rel="noopener">Konsultasi Resep &amp; HPP →</a></article>
+      <article class="card pillar"><span class="num">02</span><h3>Bimbingan Manajemen Produksi, Pelayanan &amp; Store</h3><p>Penataan alur kerja dapur (kitchen flow) yang efisien, kontrol stok bahan baku, pembentukan standar pelayanan pelanggan (service excellence), serta sistem pengelolaan operasional store/outlet harian agar berjalan rapi tanpa bergantung pada satu orang.</p><a class="more" data-wa="Halo Tim Kang Encep, saya ingin tanya bimbingan manajemen operasional & store." href="https://wa.me/62895600000054" target="_blank" rel="noopener">Konsultasi Manajemen Store →</a></article>
+      <article class="card pillar"><span class="num">03</span><h3>Perekrutan &amp; Pelatihan Karyawan Semua Divisi</h3><p>Pendampingan menyaring SDM yang tepat serta pelatihan (training) intensif langsung untuk seluruh divisi—mulai dari tim produksi/dapur, kasir, hingga pramusaji—agar bekerja disiplin sesuai standar kualitas usaha Anda.</p><a class="more" data-wa="Halo Tim Kang Encep, saya ingin tanya rekrutmen & training karyawan." href="https://wa.me/62895600000054" target="_blank" rel="noopener">Konsultasi SDM &amp; Training →</a></article>
+      <article class="card pillar"><span class="num">04</span><h3>Pengembangan Usaha, Kemitraan &amp; Buka Cabang</h3><p>Pendampingan strategis bagi pengusaha yang siap ekspansi membuka cabang baru, membangun sistem kemitraan/franchise yang sehat, hingga menjalin kerja sama rantai pasok dengan pihak lain yang berkaitan dengan produk Anda.</p><a class="more" data-wa="Halo Tim Kang Encep, saya ingin tanya pendampingan buka cabang & kemitraan." href="https://wa.me/62895600000054" target="_blank" rel="noopener">Rencanakan Buka Cabang →</a></article>
+    </div>
+  </div>
+</section>
+
+<!-- 5. METODE -->
+<section id="metode" class="alt">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Metode</span>
+      <h2>Pilih Metode Pendampingan Sesuai Kebutuhan Usaha</h2>
+    </div>
+    <div class="grid g2">
+      <article class="method m-prem">
+        <span class="tag">PENDAMPINGAN PENUH DI LOKASI</span>
+        <h3>Kunjungan Langsung (Private Visit &amp; On-Site)</h3>
+        <ul>
+          <li>Kang Encep datang langsung ke lokasi usaha Anda (melayani seluruh wilayah Indonesia)</li>
+          <li>Audit dapur, hitung HPP riil berdasarkan harga bahan lokal, praktik langsung, dan training karyawan semua divisi</li>
+          <li>Cocok untuk pengusaha yang ingin sistem beres tuntas atau persiapan buka cabang</li>
+        </ul>
+        <a class="btn btn-wa" data-wa="Halo Tim Kang Encep, saya ingin menjadwalkan kunjungan (visit) ke lokasi usaha saya." href="https://wa.me/62895600000054" target="_blank" rel="noopener"><svg><use href="#wa"/></svg>Jadwalkan Visit via WhatsApp</a>
+      </article>
+      <article class="method m-prac">
+        <span class="tag">BELAJAR DARI MANA SAJA</span>
+        <h3>Bimbingan Online &amp; Modul Digital</h3>
+        <ul>
+          <li>Konsultasi jarak jauh &amp; bedah hitungan HPP secara online</li>
+          <li>Akses modul resep komersial format PDF lengkap dengan takaran gramasi</li>
+          <li>Dilengkapi video praktik langkah demi langkah yang bisa dipelajari ulang kapan saja</li>
+        </ul>
+        <a class="btn btn-line" href="#katalog">Lihat Katalog Modul PDF</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 6. KATALOG -->
+<section id="katalog">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Modul Digital</span>
+      <h2>Katalog Modul Resep Komersial &amp; Panduan HPP (PDF + Video)</h2>
+      <p>Dapatkan panduan tertulis takaran pasti, simulasi modal HPP, dan akses video praktik langsung dari Kang Encep.</p>
+    </div>
+    <div class="grid g3">
+      <article class="card prod">
+        <span class="badge-p">PDF + Video</span>
+        <h3>Paket Master Bakso Komersial &amp; Kuah Kaldu</h3>
+        <p>Formula bakso kenyal garing berserat, racikan kuah kaldu gurih tahan lama, dan tabel perhitungan HPP per porsi.</p>
+        <!-- GANTI LINK MAYAR.ID / LYNK.ID DI SINI (ganti href="#checkout-segera" dengan URL pembayaran produk ini) -->
+        <a class="btn btn-amber" href="#checkout-segera" data-product-name="Paket Master Bakso Komersial & Kuah Kaldu">Beli Otomatis (QRIS / Transfer)</a>
+        <p class="help"><a data-wa="Halo Admin Kang Encep, saya butuh bantuan / masih ragu soal produk: Paket Master Bakso Komersial & Kuah Kaldu. Bagaimana cara bayarnya?" href="https://wa.me/62895600000054" target="_blank" rel="noopener">Masih ragu atau butuh bantuan cara bayar? Tanya Admin di WA</a></p>
+      </article>
+      <article class="card prod">
+        <span class="badge-p">PDF + Video</span>
+        <h3>Paket Usaha Mie Ayam, Pangsit &amp; Batagor Bandung</h3>
+        <p>Racikan minyak ayam, bumbu dasar mie, adonan batagor ikan/ayam, serta bumbu kacang legit skala jualan.</p>
+        <!-- GANTI LINK MAYAR.ID / LYNK.ID DI SINI (ganti href="#checkout-segera" dengan URL pembayaran produk ini) -->
+        <a class="btn btn-amber" href="#checkout-segera" data-product-name="Paket Usaha Mie Ayam, Pangsit & Batagor Bandung">Beli Otomatis (QRIS / Transfer)</a>
+        <p class="help"><a data-wa="Halo Admin Kang Encep, saya butuh bantuan / masih ragu soal produk: Paket Usaha Mie Ayam, Pangsit & Batagor Bandung. Bagaimana cara bayarnya?" href="https://wa.me/62895600000054" target="_blank" rel="noopener">Masih ragu atau butuh bantuan cara bayar? Tanya Admin di WA</a></p>
+      </article>
+      <article class="card prod">
+        <span class="badge-p">PDF + Template</span>
+        <h3>Panduan Praktis Hitung HPP &amp; Kontrol Modal Kuliner</h3>
+        <p>Template dan rumus langkah demi langkah menghitung modal bahan baku, penyusutan, gas/operasional, hingga penentuan harga jual agar profit tidak bocor.</p>
+        <!-- GANTI LINK MAYAR.ID / LYNK.ID DI SINI (ganti href="#checkout-segera" dengan URL pembayaran produk ini) -->
+        <a class="btn btn-amber" href="#checkout-segera" data-product-name="Panduan Praktis Hitung HPP & Kontrol Modal Kuliner">Beli Otomatis (QRIS / Transfer)</a>
+        <p class="help"><a data-wa="Halo Admin Kang Encep, saya butuh bantuan / masih ragu soal produk: Panduan Praktis Hitung HPP & Kontrol Modal Kuliner. Bagaimana cara bayarnya?" href="https://wa.me/62895600000054" target="_blank" rel="noopener">Masih ragu atau butuh bantuan cara bayar? Tanya Admin di WA</a></p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 7. DOKUMENTASI -->
+<section id="dokumentasi" class="dark">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow" style="color:#FBBF24">Bukti Lapangan</span>
+      <h2>Dokumentasi Praktik Lapangan &amp; Klien</h2>
+      <p>Bukan sekadar teori di atas kertas—semua materi disusun dari pengalaman nyata di dapur produksi dan pendampingan mitra di berbagai daerah.</p>
+    </div>
+    <div class="gal-grid">
+      <figure class="gi">
+        <div class="media"><img data-photo-file="chef2" loading="lazy" alt="Kang Encep di dapur produksi" width="900" height="1600" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 500'%3E%3Crect width='400' height='500' fill='%23292524'/%3E%3Ctext x='200' y='270' font-size='90' font-family='Arial' font-weight='700' text-anchor='middle' fill='%23D97706'%3EKE%3C/text%3E%3C/svg%3E"></div>
+        <h3>Kang Encep di Dapur Produksi</h3>
+        <p>Praktisi yang turun langsung ke dapur, bukan sekadar teori.</p>
+      </figure>
+      <figure class="gi">
+        <div class="media"><iframe loading="lazy" src="https://www.youtube.com/embed/uMvpXgbJH_8?rel=0" title="Bimbingan Usaha Bakso" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+        <h3>Praktik Bakso di Rembang</h3>
+        <p>Bimbingan pembuatan bakso ekonomis hasil garing, kenyal, dan berkulit.</p>
+      </figure>
+      <figure class="gi">
+        <div class="media"><iframe loading="lazy" src="https://www.youtube.com/embed/Q0DHTTG9mxU?rel=0" title="Bimbingan Bakmi Halal" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+        <h3>Pembuatan Bakmi Halal</h3>
+        <p>Ekstraksi kaldu dan minyak ayam kampung wangi untuk usaha bakmi.</p>
+      </figure>
+      <figure class="gi">
+        <div class="media"><iframe loading="lazy" src="https://www.youtube.com/embed/XGxVTmUmgYc?rel=0" title="Review Tekstur Bakso" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+        <h3>Review Tekstur Produk</h3>
+        <p>Melihat langsung hasil racikan Kang Encep yang berserat dan membal.</p>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- 8. FAQ -->
+<section id="faq" class="alt">
+  <div class="wrap">
+    <div class="sec-head"><span class="eyebrow">FAQ</span><h2>Pertanyaan yang Sering Diajukan</h2></div>
+    <div class="faq">
+      <details><summary>Saya baru mau mulai usaha kuliner dari nol, apakah bisa ikut bimbingan ini?</summary><p>Bisa. Bimbingan dirancang mulai dari tahap paling awal: memilih menu yang tepat untuk pasar Anda, menghitung modal HPP awal, hingga praktik produksi langsung sampai hasilnya siap dijual.</p></details>
+      <details><summary>Apakah Kang Encep bisa datang langsung (visit) ke luar kota atau luar pulau?</summary><p>Bisa. Layanan visit melayani seluruh Indonesia. Jadwal dan rincian akomodasi disepakati bersama di awal, sehingga tidak ada biaya yang mengejutkan di kemudian hari.</p></details>
+      <details><summary>Apakah hitungan HPP disesuaikan dengan harga bahan baku di daerah saya?</summary><p>Ya. HPP dibedah menggunakan harga pasar riil di lokasi usaha Anda, sehingga angka modal dan harga jual yang dihasilkan akurat dan sesuai kondisi daerah Anda.</p></details>
+      <details><summary>Bagaimana cara mendapatkan modul PDF dan video bimbingan online?</summary><p>Pilih paket di bagian katalog, lalu pesan melalui website atau WhatsApp Admin. Setelah pembayaran terkonfirmasi, file PDF beserta akses video praktik dikirimkan kepada Anda, dan bisa dipelajari ulang kapan saja.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- 9. CLOSING -->
+<section class="closing">
+  <div class="wrap">
+    <h2>Jangan Biarkan Usaha Kuliner Anda Jalan Tanpa Sistem dan Hitungan Profit yang Jelas.</h2>
+    <p>Diskusikan kendala dapur, manajemen karyawan, atau rencana buka cabang Anda bersama tim Kang Encep sekarang.</p>
+    <a class="btn btn-wa btn-lg" data-wa="Halo Tim Kang Encep, saya ingin mendiskusikan kendala dapur, manajemen karyawan, atau rencana buka cabang usaha saya." href="https://wa.me/62895600000054" target="_blank" rel="noopener"><svg><use href="#wa"/></svg>Hubungi Tim Kang Encep via WhatsApp</a>
+  </div>
+</section>
+</main>
+
+<footer>
+  <p>© 2026 <b>Kang Encep</b> — Bimbingan Kuliner &amp; Konsultan Manajemen F&amp;B</p>
+  <p>kangencep.com • WhatsApp 0895-6000-00054</p>
+</footer>
+
+<!-- Floating WhatsApp -->
+<a class="fab" data-wa="Halo Tim Kang Encep, saya ingin konsultasi mengenai manajemen & pengembangan usaha kuliner saya." href="https://wa.me/62895600000054" target="_blank" rel="noopener" aria-label="Konsultasi via WhatsApp"><svg><use href="#wa"/></svg>Konsultasi WA</a>
+
+<!-- Modal checkout segera -->
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="m-title">
+  <div class="box">
+    <button class="x" id="m-close" aria-label="Tutup">✕</button>
+    <div class="ic">⏳</div>
+    <h3 id="m-title">Pembayaran Otomatis Sedang Disiapkan</h3>
+    <p>Pembayaran otomatis (QRIS / Transfer) untuk <span class="pn" id="m-prod"></span> sedang kami siapkan. Sementara itu, Anda bisa langsung memesan lewat WhatsApp Admin (0895-6000-00054) dan akan kami bantu sampai file diterima.</p>
+    <a class="btn btn-wa" id="m-wa" href="https://wa.me/62895600000054" target="_blank" rel="noopener"><svg><use href="#wa"/></svg>Pesan via WhatsApp Admin</a>
+  </div>
+</div>
+
+<script>
+(function(){
+  var NO="62895600000054";
+  function wa(t){return "https://wa.me/"+NO+"?text="+encodeURIComponent(t)}
+
+  // Semua tombol WA: bangun link dari pesan data-wa
+  document.querySelectorAll("[data-wa]").forEach(function(a){a.href=wa(a.getAttribute("data-wa"))});
+
+  // Menu mobile
+  var b=document.getElementById("burger"),m=document.getElementById("mobile");
+  b.addEventListener("click",function(){var o=m.classList.toggle("open");b.setAttribute("aria-expanded",o)});
+  m.addEventListener("click",function(e){if(e.target.tagName==="A"){m.classList.remove("open");b.setAttribute("aria-expanded","false")}});
+
+  // Modal checkout (aktif selama href masih #checkout-segera)
+  var modal=document.getElementById("modal");
+  function close(){modal.classList.remove("open")}
+  document.querySelectorAll("[data-product-name]").forEach(function(a){
+    a.addEventListener("click",function(e){
+      if(a.getAttribute("href")!=="#checkout-segera")return; // link pembayaran sudah diganti → lanjut normal
       e.preventDefault();
-      const nama = document.getElementById('waNama').value;
-      const materi = document.getElementById('waMateri').value;
-      const metode = document.getElementById('waMetode').value;
-      const lokasi = document.getElementById('waLokasi').value;
-      
-      const teks = `Halo Manajemen *Kang Encep*, saya tertarik untuk mengikuti bimbingan kuliner:\n\n• *Nama:* ${nama}\n• *Materi:* ${materi}\n• *Metode:* ${metode}\n• *Lokasi:* ${lokasi}\n\nMohon info mengenai jadwal dan sistem pembelajarannya. Terima kasih!`;
-      
-      window.open(`https://wa.me/${NOMOR_WA}?text=${encodeURIComponent(teks)}`, '_blank');
-      tutupModal();
-    }
-
-    // Auto-loader untuk gambar
-    document.addEventListener('DOMContentLoaded', () => {
-      const ekstensi = ['.jpg', '.jpeg', '.png', '.webp', '.JPG'];
-      document.querySelectorAll('[data-photo-file]').forEach((img) => {
-        const nama = img.getAttribute('data-photo-file');
-        let i = 0;
-        const cobaLagi = () => {
-          if (i >= ekstensi.length) return;
-          const url = `./${nama}${ekstensi[i++]}`;
-          const tester = new Image();
-          tester.onload = () => img.src = url;
-          tester.onerror = cobaLagi;
-          tester.src = url;
-        };
-        cobaLagi();
-      });
+      var n=a.getAttribute("data-product-name");
+      document.getElementById("m-prod").textContent=n;
+      document.getElementById("m-wa").href=wa("Halo Admin Kang Encep, saya ingin memesan produk: "+n+". Mohon info cara pembayarannya.");
+      modal.classList.add("open");
     });
-  </script>
+  });
+  document.getElementById("m-close").addEventListener("click",close);
+  modal.addEventListener("click",function(e){if(e.target===modal)close()});
+  document.addEventListener("keydown",function(e){if(e.key==="Escape")close()});
+
+  // Foto Kang Encep: coba muat chef1 / chef2 dari root repo (placeholder SVG jika belum diunggah)
+  var ext=[".jpg",".jpeg",".png",".webp",".JPG"];
+  document.querySelectorAll("[data-photo-file]").forEach(function(img){
+    var n=img.getAttribute("data-photo-file"),i=0;
+    (function next(){
+      if(i>=ext.length)return;
+      var u="./"+n+ext[i++],t=new Image();
+      t.onload=function(){img.src=u};
+      t.onerror=next;
+      t.src=u;
+    })();
+  });
+})();
+</script>
 </body>
 </html>
