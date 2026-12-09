@@ -107,9 +107,13 @@ header{position:sticky;top:0;z-index:50;background:rgba(24,24,27,.96);backdrop-f
 
 /* catalog */
 .prod .badge-p{font:700 11px 'Plus Jakarta Sans';letter-spacing:.06em;color:var(--amber-h);text-transform:uppercase;margin-bottom:10px}
-.prod-price{margin-top:auto;padding-top:20px;border-top:1px dashed #E7E5E4;display:flex;flex-direction:column;gap:2px}
-.prod-price .pp-label{font-size:13px;color:var(--muted)}
-.prod-price .pp-old{font-size:14px;color:#78716C;text-decoration:line-through}
+.prod-price{margin-top:auto;padding-top:20px;border-top:1px dashed #E7E5E4}
+.prod-price .pp-label{font-size:12px;color:#57534E;display:block;margin-bottom:4px}
+.prod-price .pp-old{font-size:14px;color:#78716C;text-decoration:line-through;margin-right:8px}
+.filters{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-bottom:28px}
+.fbtn{border-radius:999px;padding:10px 18px;min-height:42px;font:700 13px 'Plus Jakarta Sans',sans-serif;border:1px solid #E7E5E4;background:#FFFFFF;color:#57534E;cursor:pointer}
+.fbtn.active{background:#18181B;color:#FBBF24;border-color:#18181B}
+.prod[hidden]{display:none}
 .prod-price .pp-new{font:800 24px/1.2 'Plus Jakarta Sans',sans-serif;color:#18181B}
 .prod .btn{margin-top:14px;width:100%}
 .prod>p:not(.help){margin-bottom:20px}
@@ -289,11 +293,18 @@ footer b{color:#fff}
       <h2>Katalog Modul Resep Komersial &amp; Panduan HPP (PDF + Video)</h2>
       <p>Dapatkan panduan tertulis takaran pasti, simulasi modal HPP, dan akses video praktik langsung dari Kang Encep.</p>
     </div>
-    <div class="grid g3">
-      <article class="card prod">
+    <div class="filters" role="group" aria-label="Filter kategori modul">
+      <button type="button" class="fbtn active" data-filter="all">Semua</button>
+      <button type="button" class="fbtn" data-filter="bakso-mie">Bakso &amp; Mie</button>
+      <button type="button" class="fbtn" data-filter="jajanan-bandung">Jajanan Bandung</button>
+      <button type="button" class="fbtn" data-filter="nusantara">Masakan Nusantara</button>
+      <button type="button" class="fbtn" data-filter="hpp">HPP &amp; Modal</button>
+    </div>
+    <div class="grid g3" id="prod-grid">
+      <article class="card prod" data-category="bakso-mie">
         <span class="badge-p">PDF + Video</span>
-        <h3>Paket Master Bakso Komersial &amp; Kuah Kaldu</h3>
-        <p>Formula bakso kenyal garing berserat, racikan kuah kaldu gurih tahan lama, dan tabel perhitungan HPP per porsi.</p>
+        <h3>Formula Master Adonan Bakso Komersial (Kenyal, Garing &amp; Berserat)</h3>
+        <p>Bongkar takaran paten dapur produksi untuk menghasilkan bakso yang garing ("kres"), berserat daging, dan tetap membal meski direbus berjam-jam di dalam dandang. Mengupas tuntas rasio campuran daging, penggunaan bahan tambahan pangan standar industri yang aman, serta teknik pengadukan dan perebusan dua suhu agar bakso tidak mudah pecah atau lembek—lengkap dengan hitungan HPP per butir.</p>
         <!-- GANTI NOMINAL HARGA DI SINI -->
         <div class="prod-price">
           <span class="pp-label">Investasi Modul (Akses Selamanya):</span>
@@ -301,13 +312,13 @@ footer b{color:#fff}
           <span class="pp-new">Rp 150.000</span>
         </div>
         <!-- GANTI LINK MAYAR.ID / LYNK.ID DI SINI (ganti href="#checkout-segera" dengan URL pembayaran produk ini) -->
-        <a class="btn btn-amber" href="#checkout-segera" data-product-name="Paket Master Bakso Komersial & Kuah Kaldu">Beli Otomatis (QRIS / Transfer)</a>
-        <p class="help"><a data-wa="Halo Admin Kang Encep, saya butuh bantuan / masih ragu soal produk: Paket Master Bakso Komersial & Kuah Kaldu. Bagaimana cara bayarnya?" href="https://wa.me/62895600000054" target="_blank" rel="noopener">Masih ragu atau butuh bantuan cara bayar? Tanya Admin di WA</a></p>
+        <a class="btn btn-amber" href="#checkout-segera" data-product-name="Formula Master Adonan Bakso Komersial (Kenyal, Garing &amp; Berserat)">Beli Otomatis (QRIS / Transfer)</a>
+        <p class="help"><a data-wa="Halo Admin Kang Encep, saya butuh bantuan / masih ragu soal produk: Formula Master Adonan Bakso Komersial (Kenyal, Garing &amp; Berserat). Bagaimana cara bayarnya?" href="https://wa.me/62895600000054" target="_blank" rel="noopener">Masih ragu atau butuh bantuan cara bayar? Tanya Admin di WA</a></p>
       </article>
-      <article class="card prod">
+      <article class="card prod" data-category="bakso-mie">
         <span class="badge-p">PDF + Video</span>
-        <h3>Paket Usaha Mie Ayam, Pangsit &amp; Batagor Bandung</h3>
-        <p>Racikan minyak ayam, bumbu dasar mie, adonan batagor ikan/ayam, serta bumbu kacang legit skala jualan.</p>
+        <h3>Rahasia Kuah Kaldu Bakso Ngaldu, Bening &amp; Tahan Lama</h3>
+        <p>Bukan sekadar air rebusan tulang. Pelajari teknik ekstraksi saripati sumsum dan lemak daging yang bikin kuah bakso beraroma kuat dan gurih mantap di lidah, namun tetap bening, tidak amis, dan tidak meninggalkan rasa "ngendal" di langit-langit mulut. Dilengkapi formulasi biang bumbu komersial yang stabil dipakai jualan dari pagi sampai malam tanpa berubah rasa.</p>
         <!-- GANTI NOMINAL HARGA DI SINI -->
         <div class="prod-price">
           <span class="pp-label">Investasi Modul (Akses Selamanya):</span>
@@ -315,13 +326,111 @@ footer b{color:#fff}
           <span class="pp-new">Rp 150.000</span>
         </div>
         <!-- GANTI LINK MAYAR.ID / LYNK.ID DI SINI (ganti href="#checkout-segera" dengan URL pembayaran produk ini) -->
-        <a class="btn btn-amber" href="#checkout-segera" data-product-name="Paket Usaha Mie Ayam, Pangsit & Batagor Bandung">Beli Otomatis (QRIS / Transfer)</a>
-        <p class="help"><a data-wa="Halo Admin Kang Encep, saya butuh bantuan / masih ragu soal produk: Paket Usaha Mie Ayam, Pangsit & Batagor Bandung. Bagaimana cara bayarnya?" href="https://wa.me/62895600000054" target="_blank" rel="noopener">Masih ragu atau butuh bantuan cara bayar? Tanya Admin di WA</a></p>
+        <a class="btn btn-amber" href="#checkout-segera" data-product-name="Rahasia Kuah Kaldu Bakso Ngaldu, Bening &amp; Tahan Lama">Beli Otomatis (QRIS / Transfer)</a>
+        <p class="help"><a data-wa="Halo Admin Kang Encep, saya butuh bantuan / masih ragu soal produk: Rahasia Kuah Kaldu Bakso Ngaldu, Bening &amp; Tahan Lama. Bagaimana cara bayarnya?" href="https://wa.me/62895600000054" target="_blank" rel="noopener">Masih ragu atau butuh bantuan cara bayar? Tanya Admin di WA</a></p>
       </article>
-      <article class="card prod">
+      <article class="card prod" data-category="bakso-mie">
+        <span class="badge-p">PDF + Video</span>
+        <h3>Formula Mie Ayam &amp; Yamin Komersial (Minyak Ayam &amp; Bumbu Racik)</h3>
+        <p>Rahasia di balik semangkuk mie ayam yang aromanya sudah tercium dari jauh. Mengupas teknik memasak minyak kulit ayam dan bawang pada suhu terkontrol agar wangi semerbak tanpa pahit/gosong, racikan bumbu asin-manis khas Yamin yang seimbang, serta cara mengolah topping ayam kecap agar bumbunya meresap sempurna dengan biaya produksi yang efisien.</p>
+        <!-- GANTI NOMINAL HARGA DI SINI -->
+        <div class="prod-price">
+          <span class="pp-label">Investasi Modul (Akses Selamanya):</span>
+          <span class="pp-old">Rp 300.000</span>
+          <span class="pp-new">Rp 150.000</span>
+        </div>
+        <!-- GANTI LINK MAYAR.ID / LYNK.ID DI SINI (ganti href="#checkout-segera" dengan URL pembayaran produk ini) -->
+        <a class="btn btn-amber" href="#checkout-segera" data-product-name="Formula Mie Ayam &amp; Yamin Komersial (Minyak Ayam &amp; Bumbu Racik)">Beli Otomatis (QRIS / Transfer)</a>
+        <p class="help"><a data-wa="Halo Admin Kang Encep, saya butuh bantuan / masih ragu soal produk: Formula Mie Ayam &amp; Yamin Komersial (Minyak Ayam &amp; Bumbu Racik). Bagaimana cara bayarnya?" href="https://wa.me/62895600000054" target="_blank" rel="noopener">Masih ragu atau butuh bantuan cara bayar? Tanya Admin di WA</a></p>
+      </article>
+      <article class="card prod" data-category="bakso-mie">
+        <span class="badge-p">PDF + Video</span>
+        <h3>Modul Pangsit Rebus, Pangsit Goreng &amp; Chili Oil Skala Jualan</h3>
+        <p>Jangan jadikan pangsit dan chili oil sekadar pelengkap seadanya. Dapatkan takaran isian daging yang padat namun tetap ekonomis untuk hitungan HPP, teknik melipat dan merebus agar kulit pangsit licin tidak mudah hancur, serta formula Chili Oil gurih-pedas beraroma rempah yang awet disimpan lama tanpa bau tengik.</p>
+        <!-- GANTI NOMINAL HARGA DI SINI -->
+        <div class="prod-price">
+          <span class="pp-label">Investasi Modul (Akses Selamanya):</span>
+          <span class="pp-old">Rp 300.000</span>
+          <span class="pp-new">Rp 150.000</span>
+        </div>
+        <!-- GANTI LINK MAYAR.ID / LYNK.ID DI SINI (ganti href="#checkout-segera" dengan URL pembayaran produk ini) -->
+        <a class="btn btn-amber" href="#checkout-segera" data-product-name="Modul Pangsit Rebus, Pangsit Goreng &amp; Chili Oil Skala Jualan">Beli Otomatis (QRIS / Transfer)</a>
+        <p class="help"><a data-wa="Halo Admin Kang Encep, saya butuh bantuan / masih ragu soal produk: Modul Pangsit Rebus, Pangsit Goreng &amp; Chili Oil Skala Jualan. Bagaimana cara bayarnya?" href="https://wa.me/62895600000054" target="_blank" rel="noopener">Masih ragu atau butuh bantuan cara bayar? Tanya Admin di WA</a></p>
+      </article>
+      <article class="card prod" data-category="jajanan-bandung">
+        <span class="badge-p">PDF + Video</span>
+        <h3>Formula Batagor Bandung Asli &amp; Bumbu Kacang Legit</h3>
+        <p>Standar resep rahasia dapur Bandung untuk menghasilkan batagor yang renyah tahan lama di luar namun tetap lembut dan gurih di dalam—tidak keras atau alot meski sudah dingin berjam-jam. Lengkap dengan teknik menyangrai dan mengolah bumbu kacang kental beraroma jeruk purut yang tidak mudah basi dan punya margin profit tinggi.</p>
+        <!-- GANTI NOMINAL HARGA DI SINI -->
+        <div class="prod-price">
+          <span class="pp-label">Investasi Modul (Akses Selamanya):</span>
+          <span class="pp-old">Rp 300.000</span>
+          <span class="pp-new">Rp 150.000</span>
+        </div>
+        <!-- GANTI LINK MAYAR.ID / LYNK.ID DI SINI (ganti href="#checkout-segera" dengan URL pembayaran produk ini) -->
+        <a class="btn btn-amber" href="#checkout-segera" data-product-name="Formula Batagor Bandung Asli &amp; Bumbu Kacang Legit">Beli Otomatis (QRIS / Transfer)</a>
+        <p class="help"><a data-wa="Halo Admin Kang Encep, saya butuh bantuan / masih ragu soal produk: Formula Batagor Bandung Asli &amp; Bumbu Kacang Legit. Bagaimana cara bayarnya?" href="https://wa.me/62895600000054" target="_blank" rel="noopener">Masih ragu atau butuh bantuan cara bayar? Tanya Admin di WA</a></p>
+      </article>
+      <article class="card prod" data-category="jajanan-bandung">
+        <span class="badge-p">PDF + Video</span>
+        <h3>Modul Siomay Komersial (Ikan &amp; Ayam) + Saus Kacang Khas</h3>
+        <p>Mengatasi masalah paling fatal penjual siomay: adonan yang berubah keras seperti karet begitu dingin. Anda akan mendapatkan rasio rahasia antara daging, sayuran, dan jenis tepung agar tekstur siomay tetap empuk, kenyal alami, dan wangi ikannya keluar tanpa bau amis—dilengkapi panduan takaran gramasi untuk produksi skala besar.</p>
+        <!-- GANTI NOMINAL HARGA DI SINI -->
+        <div class="prod-price">
+          <span class="pp-label">Investasi Modul (Akses Selamanya):</span>
+          <span class="pp-old">Rp 300.000</span>
+          <span class="pp-new">Rp 150.000</span>
+        </div>
+        <!-- GANTI LINK MAYAR.ID / LYNK.ID DI SINI (ganti href="#checkout-segera" dengan URL pembayaran produk ini) -->
+        <a class="btn btn-amber" href="#checkout-segera" data-product-name="Modul Siomay Komersial (Ikan &amp; Ayam) + Saus Kacang Khas">Beli Otomatis (QRIS / Transfer)</a>
+        <p class="help"><a data-wa="Halo Admin Kang Encep, saya butuh bantuan / masih ragu soal produk: Modul Siomay Komersial (Ikan &amp; Ayam) + Saus Kacang Khas. Bagaimana cara bayarnya?" href="https://wa.me/62895600000054" target="_blank" rel="noopener">Masih ragu atau butuh bantuan cara bayar? Tanya Admin di WA</a></p>
+      </article>
+      <article class="card prod" data-category="nusantara">
+        <span class="badge-p">PDF + Video</span>
+        <h3>Modul Tengkleng &amp; Olahan Daging Anti-Prengus Skala Warung</h3>
+        <p>Bongkar teknik khusus dapur restoran dalam mengolah daging dan tulang kambing maupun sapi agar empuk meresap sampai ke serat terdalam dan 100% bebas bau prengus tanpa menutupi cita rasa aslinya. Dilengkapi racikan biang bumbu rempah pekat yang bisa disiapkan sebagai stok harian untuk mempercepat pelayanan warung saat jam ramai.</p>
+        <!-- GANTI NOMINAL HARGA DI SINI -->
+        <div class="prod-price">
+          <span class="pp-label">Investasi Modul (Akses Selamanya):</span>
+          <span class="pp-old">Rp 300.000</span>
+          <span class="pp-new">Rp 150.000</span>
+        </div>
+        <!-- GANTI LINK MAYAR.ID / LYNK.ID DI SINI (ganti href="#checkout-segera" dengan URL pembayaran produk ini) -->
+        <a class="btn btn-amber" href="#checkout-segera" data-product-name="Modul Tengkleng &amp; Olahan Daging Anti-Prengus Skala Warung">Beli Otomatis (QRIS / Transfer)</a>
+        <p class="help"><a data-wa="Halo Admin Kang Encep, saya butuh bantuan / masih ragu soal produk: Modul Tengkleng &amp; Olahan Daging Anti-Prengus Skala Warung. Bagaimana cara bayarnya?" href="https://wa.me/62895600000054" target="_blank" rel="noopener">Masih ragu atau butuh bantuan cara bayar? Tanya Admin di WA</a></p>
+      </article>
+      <article class="card prod" data-category="nusantara">
+        <span class="badge-p">PDF + Video</span>
+        <h3>Master Aneka Soto Nusantara Komersial (Betawi, Lamongan &amp; Bandung)</h3>
+        <p>Tiga varian soto paling laris di Indonesia dalam satu panduan komersial. Mengupas teknik meracik kuah Soto Betawi yang gurih dan tidak pecah, rahasia bubuk koya gurih serta kuah kuning Soto Lamongan, hingga kuah bening segar Soto Bandung—semuanya sudah ditakar dalam gramasi pasti agar rasa konsisten di setiap mangkuk.</p>
+        <!-- GANTI NOMINAL HARGA DI SINI -->
+        <div class="prod-price">
+          <span class="pp-label">Investasi Modul (Akses Selamanya):</span>
+          <span class="pp-old">Rp 300.000</span>
+          <span class="pp-new">Rp 150.000</span>
+        </div>
+        <!-- GANTI LINK MAYAR.ID / LYNK.ID DI SINI (ganti href="#checkout-segera" dengan URL pembayaran produk ini) -->
+        <a class="btn btn-amber" href="#checkout-segera" data-product-name="Master Aneka Soto Nusantara Komersial (Betawi, Lamongan &amp; Bandung)">Beli Otomatis (QRIS / Transfer)</a>
+        <p class="help"><a data-wa="Halo Admin Kang Encep, saya butuh bantuan / masih ragu soal produk: Master Aneka Soto Nusantara Komersial (Betawi, Lamongan &amp; Bandung). Bagaimana cara bayarnya?" href="https://wa.me/62895600000054" target="_blank" rel="noopener">Masih ragu atau butuh bantuan cara bayar? Tanya Admin di WA</a></p>
+      </article>
+      <article class="card prod" data-category="nusantara">
+        <span class="badge-p">PDF + Video</span>
+        <h3>Formula Aneka Chinese Food Halal Skala Resto &amp; Kaki Lima</h3>
+        <p>Rahasia di balik kecepatan dan kelezatan dapur Chinese Food profesional (Nasi Goreng, Capcay, Fuyunghai, Sapo Tahu, hingga Saus Asam Manis &amp; Lada Hitam). Anda akan dibekali formula "biang saus" dan minyak bawang khas resto yang bikin masakan beraroma wangi dalam hitungan menit, 100% halal, dan sangat efisien untuk stok bahan baku.</p>
+        <!-- GANTI NOMINAL HARGA DI SINI -->
+        <div class="prod-price">
+          <span class="pp-label">Investasi Modul (Akses Selamanya):</span>
+          <span class="pp-old">Rp 300.000</span>
+          <span class="pp-new">Rp 150.000</span>
+        </div>
+        <!-- GANTI LINK MAYAR.ID / LYNK.ID DI SINI (ganti href="#checkout-segera" dengan URL pembayaran produk ini) -->
+        <a class="btn btn-amber" href="#checkout-segera" data-product-name="Formula Aneka Chinese Food Halal Skala Resto &amp; Kaki Lima">Beli Otomatis (QRIS / Transfer)</a>
+        <p class="help"><a data-wa="Halo Admin Kang Encep, saya butuh bantuan / masih ragu soal produk: Formula Aneka Chinese Food Halal Skala Resto &amp; Kaki Lima. Bagaimana cara bayarnya?" href="https://wa.me/62895600000054" target="_blank" rel="noopener">Masih ragu atau butuh bantuan cara bayar? Tanya Admin di WA</a></p>
+      </article>
+      <article class="card prod" data-category="hpp">
         <span class="badge-p">PDF + Template</span>
-        <h3>Panduan Praktis Hitung HPP &amp; Kontrol Modal Kuliner</h3>
-        <p>Template dan rumus langkah demi langkah menghitung modal bahan baku, penyusutan, gas/operasional, hingga penentuan harga jual agar profit tidak bocor.</p>
+        <h3>Panduan &amp; Template Hitung HPP + Kontrol Kebocoran Modal</h3>
+        <p>Senjata wajib pemilik usaha kuliner agar tidak terjebak fenomena "jualan ramai tapi uang tidak terlihat". Berisi rumus langkah demi langkah menghitung HPP riil (termasuk biaya penyusutan bahan, bumbu kecil, gas, hingga kemasan), cara menentukan harga jual yang aman dari perang harga, serta sistem kontrol stok harian di dapur.</p>
         <!-- GANTI NOMINAL HARGA DI SINI -->
         <div class="prod-price">
           <span class="pp-label">Investasi Modul (Akses Selamanya):</span>
@@ -329,8 +438,8 @@ footer b{color:#fff}
           <span class="pp-new">Rp 150.000</span>
         </div>
         <!-- GANTI LINK MAYAR.ID / LYNK.ID DI SINI (ganti href="#checkout-segera" dengan URL pembayaran produk ini) -->
-        <a class="btn btn-amber" href="#checkout-segera" data-product-name="Panduan Praktis Hitung HPP & Kontrol Modal Kuliner">Beli Otomatis (QRIS / Transfer)</a>
-        <p class="help"><a data-wa="Halo Admin Kang Encep, saya butuh bantuan / masih ragu soal produk: Panduan Praktis Hitung HPP & Kontrol Modal Kuliner. Bagaimana cara bayarnya?" href="https://wa.me/62895600000054" target="_blank" rel="noopener">Masih ragu atau butuh bantuan cara bayar? Tanya Admin di WA</a></p>
+        <a class="btn btn-amber" href="#checkout-segera" data-product-name="Panduan &amp; Template Hitung HPP + Kontrol Kebocoran Modal">Beli Otomatis (QRIS / Transfer)</a>
+        <p class="help"><a data-wa="Halo Admin Kang Encep, saya butuh bantuan / masih ragu soal produk: Panduan &amp; Template Hitung HPP + Kontrol Kebocoran Modal. Bagaimana cara bayarnya?" href="https://wa.me/62895600000054" target="_blank" rel="noopener">Masih ragu atau butuh bantuan cara bayar? Tanya Admin di WA</a></p>
       </article>
     </div>
   </div>
@@ -423,6 +532,14 @@ footer b{color:#fff}
   var b=document.getElementById("burger"),m=document.getElementById("mobile");
   b.addEventListener("click",function(){var o=m.classList.toggle("open");b.setAttribute("aria-expanded",o)});
   m.addEventListener("click",function(e){if(e.target.tagName==="A"){m.classList.remove("open");b.setAttribute("aria-expanded","false")}});
+
+  // Filter kategori katalog
+  var fb=document.querySelectorAll(".fbtn"),pc=document.querySelectorAll(".card.prod");
+  fb.forEach(function(x){x.addEventListener("click",function(){
+    var f=x.getAttribute("data-filter");
+    fb.forEach(function(y){y.classList.toggle("active",y===x)});
+    pc.forEach(function(c){c.hidden=!(f==="all"||c.getAttribute("data-category")===f)});
+  })});
 
   // Modal checkout (aktif selama href masih #checkout-segera)
   var modal=document.getElementById("modal");
