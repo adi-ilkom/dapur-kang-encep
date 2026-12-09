@@ -13,7 +13,8 @@
 <style>
 :root{--white:#fff;--stone:#FAFAF9;--char:#18181B;--char2:#1C1917;--amber:#D97706;--amber-h:#B45309;--wa:#16A34A;--wa-h:#15803D;--text:#292524;--muted:#57534E;--line:#E7E5E4;--r:16px}
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:76px}
+html{scroll-behavior:smooth}
+section[id]{scroll-margin-top:90px}
 body{font-family:Inter,system-ui,sans-serif;color:var(--text);background:var(--white);line-height:1.65;font-size:16px;-webkit-text-size-adjust:100%}
 h1,h2,h3,.brand b{font-family:'Plus Jakarta Sans',Inter,sans-serif;font-weight:800;line-height:1.2;color:var(--char)}
 img,iframe{max-width:100%;display:block}
@@ -84,9 +85,10 @@ header{position:sticky;top:0;z-index:50;background:rgba(24,24,27,.96);backdrop-f
 .card h3{font-size:1.15rem;margin-bottom:10px}
 .card p{color:var(--muted);font-size:15px}
 .pain .ico{width:48px;height:48px;border-radius:12px;background:#FEF3C7;color:var(--amber-h);display:grid;place-items:center;font:800 20px 'Plus Jakarta Sans';margin-bottom:16px}
-.pillar{position:relative;padding-top:36px}
-.pillar .num{position:absolute;top:16px;right:20px;font:800 44px/1 'Plus Jakarta Sans';color:#FDE68A}
-.pillar .more{margin-top:auto;padding-top:18px;color:var(--amber-h);font-weight:700;text-decoration:none;font-size:15px;display:inline-flex;align-items:center;min-height:48px}
+.pillar{padding:28px;box-shadow:0 4px 20px rgba(0,0,0,.04);border-radius:16px;border:1px solid #E5E7EB;background:#FFFFFF;display:flex;flex-direction:column}
+.pillar .num{display:inline-block;align-self:flex-start;background:#FEF3C7;color:#B45309;font:800 14px/1.2 'Plus Jakarta Sans',sans-serif;border-radius:8px;padding:6px 12px;margin-bottom:14px}
+#layanan .grid.g2{gap:24px}
+.pillar .more{margin-top:auto;align-self:flex-start;padding-top:18px;color:var(--amber-h);font-weight:700;text-decoration:none;font-size:15px;display:inline-flex;align-items:center;min-height:48px}
 .pillar .more:hover{color:var(--amber)}
 
 /* methods */
